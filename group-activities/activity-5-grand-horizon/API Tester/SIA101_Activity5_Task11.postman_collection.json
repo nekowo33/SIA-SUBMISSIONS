@@ -1,0 +1,359 @@
+{
+  "info": {
+    "_postman_id": "a5c7ed4a-5a10-4f5a-9c8f-101a101a101a",
+    "name": "SIA101_Activity5_Task11",
+    "description": "External system charge simulation for Grand Horizon integration lab. Import into Postman and set the base URL if needed. Saved examples are the actual observed responses from the 31 December 2026 run.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Charge 1 - ROBERT SMITH",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:3000//api/pos/charge",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "pos",
+            "charge"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"customer_name\": \"ROBERT SMITH\",\n  \"amount\": 80\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": [
+        {
+          "name": "Charge 1 - Observed Partial Response",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3000//api/pos/charge",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "pos",
+                "charge"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customer_name\": \"ROBERT SMITH\",\n  \"amount\": 80\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"success\": \"partial\",\n  \"message\": \"$80 charged to POS but \\\"ROBERT SMITH\\\" not found among checked-in guests.\",\n  \"pos_transaction_id\": 40\n}"
+        }
+      ]
+    },
+    {
+      "name": "Charge 2 - MICHAEL SCOTT",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:3000//api/pos/charge",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "pos",
+            "charge"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"customer_name\": \"MICHAEL SCOTT\",\n  \"amount\": 120\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": [
+        {
+          "name": "Charge 2 - Observed Partial Response",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3000//api/pos/charge",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "pos",
+                "charge"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customer_name\": \"MICHAEL SCOTT\",\n  \"amount\": 120\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"success\": \"partial\",\n  \"message\": \"$120 charged to POS but \\\"MICHAEL SCOTT\\\" not found among checked-in guests.\",\n  \"pos_transaction_id\": 41\n}"
+        }
+      ]
+    },
+    {
+      "name": "Charge 3 - Micheal Scott (typo)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:3000//api/pos/charge",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "pos",
+            "charge"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"customer_name\": \"Micheal Scott\",\n  \"amount\": 95\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": [
+        {
+          "name": "Charge 3 - Observed Fuzzy Match",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3000//api/pos/charge",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "pos",
+                "charge"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customer_name\": \"Micheal Scott\",\n  \"amount\": 95\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"success\": true,\n  \"message\": \"$95 charged to Michael Scott (73% match)\",\n  \"matched_to\": \"Michael Scott\",\n  \"confidence\": 73,\n  \"room_number\": \"103\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "Verify Sync Events",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000//api/sync/log?limit=20",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "sync",
+            "log"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "Sync Log Verification",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000//api/sync/log?limit=20",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "sync",
+                "log"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            }
+          ],
+          "cookie": [],
+          "body": "[\n  {\n    \"id\": 48,\n    \"event_type\": \"SYNC_SUCCESS\",\n    \"description\": \"Matched \\\"Micheal Scott\\\" to \\\"Michael Scott\\\" (73% fuzzy). $95 added to folio.\",\n    \"source_system\": \"POS\",\n    \"target_system\": \"PMS\",\n    \"status\": \"SUCCESS\",\n    \"metadata\": \"{\\\"confidence\\\":73,\\\"matched_to\\\":\\\"Michael Scott\\\",\\\"reservation_id\\\":2}\",\n    \"created_at\": \"2026-12-31T08:34:31.000Z\"\n  },\n  {\n    \"id\": 47,\n    \"event_type\": \"POS_CHARGE\",\n    \"description\": \"$95 charged at POS for \\\"Micheal Scott\\\"\",\n    \"source_system\": \"POS\",\n    \"target_system\": \"PMS\",\n    \"status\": \"SUCCESS\",\n    \"metadata\": null,\n    \"created_at\": \"2026-12-31T08:34:31.000Z\"\n  },\n  {\n    \"id\": 46,\n    \"event_type\": \"SYNC_FAILED\",\n    \"description\": \"Guest \\\"MICHAEL SCOTT\\\" not among checked-in guests. $120 stuck in POS.\",\n    \"source_system\": \"POS\",\n    \"target_system\": \"PMS\",\n    \"status\": \"FAILED\",\n    \"metadata\": \"{\\\"transaction_id\\\":41}\",\n    \"created_at\": \"2026-12-31T08:34:31.000Z\"\n  },\n  {\n    \"id\": 45,\n    \"event_type\": \"POS_CHARGE\",\n    \"description\": \"$120 charged at POS for \\\"MICHAEL SCOTT\\\"\",\n    \"source_system\": \"POS\",\n    \"target_system\": \"PMS\",\n    \"status\": \"SUCCESS\",\n    \"metadata\": null,\n    \"created_at\": \"2026-12-31T08:34:31.000Z\"\n  },\n  {\n    \"id\": 44,\n    \"event_type\": \"SYNC_FAILED\",\n    \"description\": \"Guest \\\"ROBERT SMITH\\\" not among checked-in guests. $80 stuck in POS.\",\n    \"source_system\": \"POS\",\n    \"target_system\": \"PMS\",\n    \"status\": \"FAILED\",\n    \"metadata\": \"{\\\"transaction_id\\\":40}\",\n    \"created_at\": \"2026-12-31T08:34:31.000Z\"\n  },\n  {\n    \"id\": 43,\n    \"event_type\": \"POS_CHARGE\",\n    \"description\": \"$80 charged at POS for \\\"ROBERT SMITH\\\"\",\n    \"source_system\": \"POS\",\n    \"target_system\": \"PMS\",\n    \"status\": \"SUCCESS\",\n    \"metadata\": null,\n    \"created_at\": \"2026-12-31T08:34:31.000Z\"\n  }\n]"
+        }
+      ]
+    },
+    {
+      "name": "Verify PMS Folios",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000//api/pms/data",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "pms",
+            "data"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "PMS Folio Verification",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000//api/pms/data",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "pms",
+                "data"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            }
+          ],
+          "cookie": [],
+          "body": "[\n  {\n    \"id\": 6,\n    \"guest_name\": \"Ana Reyes\",\n    \"room_number\": \"201\",\n    \"room_type\": \"Deluxe\",\n    \"check_in_date\": \"2026-11-11T16:00:00.000Z\",\n    \"check_out_date\": \"2026-11-14T16:00:00.000Z\",\n    \"total_amount\": \"540.00\",\n    \"folio_charges\": \"0.00\",\n    \"grand_total\": \"540.00\",\n    \"status\": \"Reserved\"\n  },\n  {\n    \"id\": 9,\n    \"guest_name\": \"Maria Santos-Garcia\",\n    \"room_number\": \"102\",\n    \"room_type\": \"Standard\",\n    \"check_in_date\": \"2026-11-12T16:00:00.000Z\",\n    \"check_out_date\": \"2026-11-15T16:00:00.000Z\",\n    \"total_amount\": \"330.00\",\n    \"folio_charges\": \"0.00\",\n    \"grand_total\": \"330.00\",\n    \"status\": \"Reserved\"\n  },\n  {\n    \"id\": 8,\n    \"guest_name\": \"Alice Wonderland\",\n    \"room_number\": \"203\",\n    \"room_type\": \"Deluxe\",\n    \"check_in_date\": \"2026-11-12T16:00:00.000Z\",\n    \"check_out_date\": \"2026-11-14T16:00:00.000Z\",\n    \"total_amount\": \"360.00\",\n    \"folio_charges\": \"0.00\",\n    \"grand_total\": \"360.00\",\n    \"status\": \"Reserved\"\n  },\n  {\n    \"id\": 7,\n    \"guest_name\": \"David Tennant\",\n    \"room_number\": \"202\",\n    \"room_type\": \"Deluxe\",\n    \"check_in_date\": \"2026-11-14T16:00:00.000Z\",\n    \"check_out_date\": \"2026-11-17T16:00:00.000Z\",\n    \"total_amount\": \"540.00\",\n    \"folio_charges\": \"0.00\",\n    \"grand_total\": \"540.00\",\n    \"status\": \"Reserved\"\n  },\n  {\n    \"id\": 10,\n    \"guest_name\": \"Mr. & Mrs. Anderson\",\n    \"room_number\": \"301\",\n    \"room_type\": \"Suite\",\n    \"check_in_date\": \"2026-11-16T16:00:00.000Z\",\n    \"check_out_date\": \"2026-11-19T16:00:00.000Z\",\n    \"total_amount\": \"840.00\",\n    \"folio_charges\": \"0.00\",\n    \"grand_total\": \"840.00\",\n    \"status\": \"Reserved\"\n  },\n  {\n    \"id\": 4,\n    \"guest_name\": \"John Doe\",\n    \"room_number\": \"105\",\n    \"room_type\": \"Standard\",\n    \"check_in_date\": \"2026-11-08T16:00:00.000Z\",\n    \"check_out_date\": \"2026-11-12T16:00:00.000Z\",\n    \"total_amount\": \"480.00\",\n    \"folio_charges\": \"0.00\",\n    \"grand_total\": \"480.00\",\n    \"status\": \"Checked-In\"\n  },\n  {\n    \"id\": 1,\n    \"guest_name\": \"Sarah Connor\",\n    \"room_number\": \"101\",\n    \"room_type\": \"Standard\",\n    \"check_in_date\": \"2026-11-09T16:00:00.000Z\",\n    \"check_out_date\": \"2026-11-13T16:00:00.000Z\",\n    \"total_amount\": \"480.00\",\n    \"folio_charges\": \"0.00\",\n    \"grand_total\": \"480.00\",\n    \"status\": \"Checked-In\"\n  },\n  {\n    \"id\": 5,\n    \"guest_name\": \"Jose Garcia\",\n    \"room_number\": \"101\",\n    \"room_type\": \"Standard\",\n    \"check_in_date\": \"2026-11-10T16:00:00.000Z\",\n    \"check_out_date\": \"2026-11-13T16:00:00.000Z\",\n    \"total_amount\": \"330.00\",\n    \"folio_charges\": \"0.00\",\n    \"grand_total\": \"330.00\",\n    \"status\": \"Checked-In\"\n  },\n  {\n    \"id\": 2,\n    \"guest_name\": \"Michael Scott\",\n    \"room_number\": \"103\",\n    \"room_type\": \"Standard\",\n    \"check_in_date\": \"2026-11-10T16:00:00.000Z\",\n    \"check_out_date\": \"2026-11-14T16:00:00.000Z\",\n    \"total_amount\": \"480.00\",\n    \"folio_charges\": \"95.00\",\n    \"grand_total\": \"575.00\",\n    \"status\": \"Checked-In\"\n  },\n  {\n    \"id\": 3,\n    \"guest_name\": \"Bob Smith\",\n    \"room_number\": \"104\",\n    \"room_type\": \"Standard\",\n    \"check_in_date\": \"2026-11-11T16:00:00.000Z\",\n    \"check_out_date\": \"2026-11-15T16:00:00.000Z\",\n    \"total_amount\": \"480.00\",\n    \"folio_charges\": \"0.00\",\n    \"grand_total\": \"480.00\",\n    \"status\": \"Checked-In\"\n  },\n  {\n    \"id\": 16,\n    \"guest_name\": \"Maria Test\",\n    \"room_number\": \"105\",\n    \"room_type\": \"Standard\",\n    \"check_in_date\": \"2026-12-31T16:00:00.000Z\",\n    \"check_out_date\": \"2027-01-03T16:00:00.000Z\",\n    \"total_amount\": \"360.00\",\n    \"folio_charges\": \"0.00\",\n    \"grand_total\": \"360.00\",\n    \"status\": \"Checked-In\"\n  }\n]"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1766 @@
+{
+  "started_at": "2026-12-31T08:34:28.815Z",
+  "run_id": "20261231083428",
+  "tasks": {
+    "task1": {
+      "reset": {
+        "http_status": 200,
+        "body": {
+          "success": true,
+          "message": "System reset. Seed data preserved."
+        }
+      },
+      "stats": {
+        "rooms": {
+          "Available": 10,
+          "Reserved": 5,
+          "Occupied": 5,
+          "Cleaning": 0,
+          "Maintenance": 0,
+          "total": 20
+        },
+        "revenue": 3450,
+        "activeBookings": 10,
+        "arrivalsToday": 0,
+        "departuresToday": 0,
+        "revenueTrend": []
+      },
+      "counts": {
+        "hotels": 2,
+        "rooms": 20,
+        "reservations": 15,
+        "guests": 20,
+        "checked_in": 5,
+        "available_rooms": 10,
+        "reserved_rooms": 5,
+        "occupied_rooms": 5,
+        "sarah_folio": "0.00",
+        "pos_transactions": 25,
+        "golden_records": 0,
+        "sync_events": 0
+      },
+      "db_datetime": {
+        "now": "2026-12-31 16:34:29",
+        "today": "2026-12-31",
+        "version": "10.4.32-MariaDB"
+      }
+    },
+    "task2": {
+      "response": {
+        "http_status": 200,
+        "body": {
+          "success": true,
+          "message": "$50 charged to Sarah Connor (100% match)",
+          "matched_to": "Sarah Connor",
+          "confidence": 100,
+          "room_number": "101"
+        }
+      },
+      "new_sync_events": [
+        {
+          "id": 7,
+          "event_type": "POS_CHARGE",
+          "description": "$50 charged at POS for \"Sarah Connor\"",
+          "status": "SUCCESS"
+        },
+        {
+          "id": 8,
+          "event_type": "SYNC_SUCCESS",
+          "description": "Matched \"Sarah Connor\" to \"Sarah Connor\" (100% exact). $50 added to folio.",
+          "status": "SUCCESS"
+        }
+      ],
+      "sarah_folio": "50.00",
+      "sync_events_added": 2
+    },
+    "task3": {
+      "response": {
+        "http_status": 200,
+        "body": {
+          "success": "partial",
+          "message": "$35 charged to POS but \"Jim Halpert\" not found among checked-in guests.",
+          "pos_transaction_id": 29
+        }
+      },
+      "new_sync_events": [
+        {
+          "id": 9,
+          "event_type": "POS_CHARGE",
+          "description": "$35 charged at POS for \"Jim Halpert\"",
+          "status": "SUCCESS"
+        },
+        {
+          "id": 10,
+          "event_type": "SYNC_FAILED",
+          "description": "Guest \"Jim Halpert\" not among checked-in guests. $35 stuck in POS.",
+          "status": "FAILED"
+        }
+      ],
+      "pos_transaction": [
+        {
+          "id": 29,
+          "customer_name": "Jim Halpert",
+          "item_ordered": null,
+          "amount": "35.00",
+          "idempotency_key": "task3-20261231083428",
+          "created_at": "2026-12-31 16:34:29"
+        }
+      ],
+      "pms_checked_in_jim": [],
+      "checked_in_names": [
+        "Sarah Connor",
+        "Michael Scott",
+        "Bob Smith",
+        "John Doe",
+        "Jose Garcia"
+      ]
+    },
+    "task4": {
+      "requested_dates": {
+        "ci": "2027-01-01",
+        "co": "2027-01-04"
+      },
+      "booking": {
+        "http_status": 200,
+        "body": {
+          "success": true,
+          "reservation_id": 16,
+          "nights": 3,
+          "total": 360,
+          "room_number": "105"
+        }
+      },
+      "afterCreate": {
+        "reservation": {
+          "id": 16,
+          "guest_id": 21,
+          "room_id": 5,
+          "check_in_date": "2027-01-01",
+          "check_out_date": "2027-01-04",
+          "status": "Reserved",
+          "total_amount": "360.00",
+          "folio_charges": "0.00",
+          "created_at": "2026-12-31 16:34:29"
+        },
+        "room": {
+          "id": 5,
+          "room_number": "105",
+          "status": "Reserved"
+        },
+        "guest": {
+          "id": 21,
+          "guest_name": "Maria Test",
+          "email": "maria.test@email.com",
+          "phone": "0917-555-0123"
+        }
+      },
+      "checkin": {
+        "http_status": 200,
+        "body": {
+          "success": true
+        }
+      },
+      "afterCheckin": {
+        "reservation": {
+          "id": 16,
+          "guest_id": 21,
+          "room_id": 5,
+          "check_in_date": "2027-01-01",
+          "check_out_date": "2027-01-04",
+          "status": "Checked-In",
+          "total_amount": "360.00",
+          "folio_charges": "0.00",
+          "created_at": "2026-12-31 16:34:29"
+        },
+        "room": {
+          "id": 5,
+          "room_number": "105",
+          "status": "Occupied"
+        },
+        "isInCheckedInList": 1
+      },
+      "charge": {
+        "http_status": 200,
+        "body": {
+          "success": true,
+          "message": "$40 charged to Maria Test (100% match)",
+          "matched_to": "Maria Test",
+          "confidence": 100,
+          "room_number": "105"
+        }
+      },
+      "afterCharge": {
+        "reservation": {
+          "id": 16,
+          "guest_id": 21,
+          "room_id": 5,
+          "status": "Checked-In",
+          "total_amount": "360.00",
+          "folio_charges": "40.00"
+        },
+        "mdm_pos_spend_before_etl": null
+      },
+      "lifecycle_sync_events": [
+        {
+          "id": 11,
+          "event_type": "BOOKING_CREATED",
+          "description": "New booking #16: Maria Test - 105 (3 nights, $360)",
+          "status": "SUCCESS"
+        },
+        {
+          "id": 12,
+          "event_type": "RESERVATION_CHECKED_IN",
+          "description": "Reservation #16 status updated to Checked-In",
+          "status": "SUCCESS"
+        },
+        {
+          "id": 13,
+          "event_type": "POS_CHARGE",
+          "description": "$40 charged at POS for \"Maria Test\"",
+          "status": "SUCCESS"
+        },
+        {
+          "id": 14,
+          "event_type": "SYNC_SUCCESS",
+          "description": "Matched \"Maria Test\" to \"Maria Test\" (100% exact). $40 added to folio.",
+          "status": "SUCCESS"
+        }
+      ],
+      "lifecycle_sync_event_count": 4
+    },
+    "task5": {
+      "checked_in_candidates": [
+        {
+          "id": 2,
+          "guest_name": "Sarah Connor",
+          "reservation_id": 1,
+          "room_number": "101"
+        },
+        {
+          "id": 3,
+          "guest_name": "Michael Scott",
+          "reservation_id": 2,
+          "room_number": "103"
+        },
+        {
+          "id": 1,
+          "guest_name": "Bob Smith",
+          "reservation_id": 3,
+          "room_number": "104"
+        },
+        {
+          "id": 4,
+          "guest_name": "John Doe",
+          "reservation_id": 4,
+          "room_number": "105"
+        },
+        {
+          "id": 12,
+          "guest_name": "Jose Garcia",
+          "reservation_id": 5,
+          "room_number": "101"
+        },
+        {
+          "id": 21,
+          "guest_name": "Maria Test",
+          "reservation_id": 16,
+          "room_number": "105"
+        }
+      ],
+      "tests": {
+        "A": {
+          "key": "A",
+          "name": "Bob Smith",
+          "amount": 20,
+          "note": "Exact Match",
+          "response": {
+            "http_status": 200,
+            "body": {
+              "success": true,
+              "message": "$20 charged to Bob Smith (100% match)",
+              "matched_to": "Bob Smith",
+              "confidence": 100,
+              "room_number": "104"
+            }
+          },
+          "best_checked_in_scores": [
+            {
+              "guest_name": "Bob Smith",
+              "score": 100
+            },
+            {
+              "guest_name": "Sarah Connor",
+              "score": 0
+            },
+            {
+              "guest_name": "Michael Scott",
+              "score": 0
+            },
+            {
+              "guest_name": "John Doe",
+              "score": 0
+            },
+            {
+              "guest_name": "Jose Garcia",
+              "score": 0
+            }
+          ],
+          "best_all_guest_scores": [
+            {
+              "guest_name": "Bob Smith",
+              "score": 100
+            },
+            {
+              "guest_name": "Bob Smith",
+              "score": 100
+            },
+            {
+              "guest_name": "Bobby Smith",
+              "score": 75
+            },
+            {
+              "guest_name": "Smith",
+              "score": 73
+            },
+            {
+              "guest_name": "Robert Smithers",
+              "score": 50
+            }
+          ],
+          "changed_folios": [
+            {
+              "guest_name": "Bob Smith",
+              "folio_charges": "20.00"
+            }
+          ]
+        },
+        "B": {
+          "key": "B",
+          "name": "Bobby Smith",
+          "amount": 25,
+          "note": "Nickname (High Similarity)",
+          "response": {
+            "http_status": 200,
+            "body": {
+              "success": true,
+              "message": "$25 charged to Bob Smith (75% match)",
+              "matched_to": "Bob Smith",
+              "confidence": 75,
+              "room_number": "104"
+            }
+          },
+          "best_checked_in_scores": [
+            {
+              "guest_name": "Bob Smith",
+              "score": 75
+            },
+            {
+              "guest_name": "Sarah Connor",
+              "score": 0
+            },
+            {
+              "guest_name": "Michael Scott",
+              "score": 0
+            },
+            {
+              "guest_name": "John Doe",
+              "score": 0
+            },
+            {
+              "guest_name": "Jose Garcia",
+              "score": 0
+            }
+          ],
+          "best_all_guest_scores": [
+            {
+              "guest_name": "Bobby Smith",
+              "score": 100
+            },
+            {
+              "guest_name": "Bob Smith",
+              "score": 75
+            },
+            {
+              "guest_name": "Bob Smith",
+              "score": 75
+            },
+            {
+              "guest_name": "Smith",
+              "score": 62
+            },
+            {
+              "guest_name": "Robert Smithers",
+              "score": 45
+            }
+          ],
+          "changed_folios": [
+            {
+              "guest_name": "Bob Smith",
+              "folio_charges": "45.00"
+            }
+          ]
+        },
+        "C": {
+          "key": "C",
+          "name": "Robert Smith",
+          "amount": 15,
+          "note": "Ambiguous Similar",
+          "response": {
+            "http_status": 200,
+            "body": {
+              "success": true,
+              "message": "$15 charged to Bob Smith (59% match)",
+              "matched_to": "Bob Smith",
+              "confidence": 59,
+              "room_number": "104"
+            }
+          },
+          "best_checked_in_scores": [
+            {
+              "guest_name": "Bob Smith",
+              "score": 59
+            },
+            {
+              "guest_name": "Sarah Connor",
+              "score": 0
+            },
+            {
+              "guest_name": "Michael Scott",
+              "score": 0
+            },
+            {
+              "guest_name": "John Doe",
+              "score": 0
+            },
+            {
+              "guest_name": "Jose Garcia",
+              "score": 0
+            }
+          ],
+          "best_all_guest_scores": [
+            {
+              "guest_name": "Robert Smithers",
+              "score": 87
+            },
+            {
+              "guest_name": "Bob Smith",
+              "score": 59
+            },
+            {
+              "guest_name": "Bob Smith",
+              "score": 59
+            },
+            {
+              "guest_name": "Smith",
+              "score": 57
+            },
+            {
+              "guest_name": "Bobby Smith",
+              "score": 53
+            }
+          ],
+          "changed_folios": [
+            {
+              "guest_name": "Bob Smith",
+              "folio_charges": "60.00"
+            }
+          ]
+        },
+        "D": {
+          "key": "D",
+          "name": "M. Scott",
+          "amount": 10,
+          "note": "Below Threshold",
+          "response": {
+            "http_status": 200,
+            "body": {
+              "success": "partial",
+              "message": "$10 charged to POS but \"M. Scott\" not found among checked-in guests.",
+              "pos_transaction_id": 34
+            }
+          },
+          "best_checked_in_scores": [
+            {
+              "guest_name": "Michael Scott",
+              "score": 47
+            },
+            {
+              "guest_name": "Sarah Connor",
+              "score": 0
+            },
+            {
+              "guest_name": "Bob Smith",
+              "score": 0
+            },
+            {
+              "guest_name": "John Doe",
+              "score": 0
+            },
+            {
+              "guest_name": "Jose Garcia",
+              "score": 0
+            }
+          ],
+          "best_all_guest_scores": [
+            {
+              "guest_name": "Michal Scott",
+              "score": 50
+            },
+            {
+              "guest_name": "Michael Scott",
+              "score": 47
+            },
+            {
+              "guest_name": "Dr. Emmett Brown",
+              "score": 11
+            },
+            {
+              "guest_name": "Bob Smith",
+              "score": 0
+            },
+            {
+              "guest_name": "Sarah Connor",
+              "score": 0
+            }
+          ],
+          "changed_folios": []
+        },
+        "E": {
+          "key": "E",
+          "name": "Jose Garcia",
+          "amount": 30,
+          "note": "Non-ASCII Handling (unaccented input)",
+          "response": {
+            "http_status": 200,
+            "body": {
+              "success": true,
+              "message": "$30 charged to Jose Garcia (100% match)",
+              "matched_to": "Jose Garcia",
+              "confidence": 100,
+              "room_number": "101"
+            }
+          },
+          "best_checked_in_scores": [
+            {
+              "guest_name": "Jose Garcia",
+              "score": 100
+            },
+            {
+              "guest_name": "Maria Test",
+              "score": 24
+            },
+            {
+              "guest_name": "John Doe",
+              "score": 13
+            },
+            {
+              "guest_name": "Sarah Connor",
+              "score": 11
+            },
+            {
+              "guest_name": "Michael Scott",
+              "score": 0
+            }
+          ],
+          "best_all_guest_scores": [
+            {
+              "guest_name": "Jose Garcia",
+              "score": 100
+            },
+            {
+              "guest_name": "Maria Santos-Garcia",
+              "score": 46
+            },
+            {
+              "guest_name": "Maria Test",
+              "score": 24
+            },
+            {
+              "guest_name": "John Doe",
+              "score": 13
+            },
+            {
+              "guest_name": "Sarah Connor",
+              "score": 11
+            }
+          ],
+          "changed_folios": [
+            {
+              "guest_name": "Jose Garcia",
+              "folio_charges": "30.00"
+            }
+          ]
+        },
+        "F": {
+          "key": "F",
+          "name": "David Tenant",
+          "amount": 25,
+          "note": "Typo Detection",
+          "response": {
+            "http_status": 200,
+            "body": {
+              "success": "partial",
+              "message": "$25 charged to POS but \"David Tenant\" not found among checked-in guests.",
+              "pos_transaction_id": 36
+            }
+          },
+          "best_checked_in_scores": [
+            {
+              "guest_name": "Maria Test",
+              "score": 11
+            },
+            {
+              "guest_name": "Sarah Connor",
+              "score": 0
+            },
+            {
+              "guest_name": "Michael Scott",
+              "score": 0
+            },
+            {
+              "guest_name": "Bob Smith",
+              "score": 0
+            },
+            {
+              "guest_name": "John Doe",
+              "score": 0
+            }
+          ],
+          "best_all_guest_scores": [
+            {
+              "guest_name": "David Tennant",
+              "score": 95
+            },
+            {
+              "guest_name": "Maria Santos-Garcia",
+              "score": 15
+            },
+            {
+              "guest_name": "Ana Reyes",
+              "score": 12
+            },
+            {
+              "guest_name": "Test Guest",
+              "score": 11
+            },
+            {
+              "guest_name": "Maria Test",
+              "score": 11
+            }
+          ],
+          "changed_folios": []
+        }
+      },
+      "all_checked_in_after": [
+        {
+          "guest_name": "Sarah Connor",
+          "folio_charges": "50.00",
+          "room_number": "101"
+        },
+        {
+          "guest_name": "Michael Scott",
+          "folio_charges": "0.00",
+          "room_number": "103"
+        },
+        {
+          "guest_name": "Bob Smith",
+          "folio_charges": "60.00",
+          "room_number": "104"
+        },
+        {
+          "guest_name": "John Doe",
+          "folio_charges": "0.00",
+          "room_number": "105"
+        },
+        {
+          "guest_name": "Jose Garcia",
+          "folio_charges": "30.00",
+          "room_number": "101"
+        },
+        {
+          "guest_name": "Maria Test",
+          "folio_charges": "40.00",
+          "room_number": "105"
+        }
+      ],
+      "folios_after": [
+        {
+          "guest_id": 2,
+          "guest_name": "Sarah Connor",
+          "folio_charges": "50.00"
+        },
+        {
+          "guest_id": 3,
+          "guest_name": "Michael Scott",
+          "folio_charges": "0.00"
+        },
+        {
+          "guest_id": 1,
+          "guest_name": "Bob Smith",
+          "folio_charges": "60.00"
+        },
+        {
+          "guest_id": 4,
+          "guest_name": "John Doe",
+          "folio_charges": "0.00"
+        },
+        {
+          "guest_id": 12,
+          "guest_name": "Jose Garcia",
+          "folio_charges": "30.00"
+        },
+        {
+          "guest_id": 21,
+          "guest_name": "Maria Test",
+          "folio_charges": "40.00"
+        }
+      ]
+    },
+    "task6": {
+      "etl": {
+        "http_status": 200,
+        "body": {
+          "processed": 21,
+          "orphans": 8,
+          "details": [
+            {
+              "name": "Bob Smith",
+              "spend": 195,
+              "tier": "Silver",
+              "stays": 0
+            },
+            {
+              "name": "Sarah Connor",
+              "spend": 160,
+              "tier": "Silver",
+              "stays": 0
+            },
+            {
+              "name": "Michael Scott",
+              "spend": 130,
+              "tier": "Silver",
+              "stays": 0
+            },
+            {
+              "name": "John Doe",
+              "spend": 20,
+              "tier": "Bronze",
+              "stays": 0
+            },
+            {
+              "name": "Robert Smithers",
+              "spend": 175,
+              "tier": "Silver",
+              "stays": 0
+            },
+            {
+              "name": "Bobby Smith",
+              "spend": 175,
+              "tier": "Silver",
+              "stays": 0
+            },
+            {
+              "name": "Michal Scott",
+              "spend": 130,
+              "tier": "Silver",
+              "stays": 0
+            },
+            {
+              "name": "JOHN DOE",
+              "spend": 0,
+              "tier": "Bronze",
+              "stays": 0
+            },
+            {
+              "name": "Test Guest",
+              "spend": 0,
+              "tier": "Bronze",
+              "stays": 0
+            },
+            {
+              "name": "Ana Reyes",
+              "spend": -100,
+              "tier": "Bronze",
+              "stays": 0
+            },
+            {
+              "name": "Mr. & Mrs. Anderson",
+              "spend": 0,
+              "tier": "Bronze",
+              "stays": 0
+            },
+            {
+              "name": "Jose Garcia",
+              "spend": 145,
+              "tier": "Silver",
+              "stays": 0
+            },
+            {
+              "name": "Bruce Lee",
+              "spend": 45,
+              "tier": "Bronze",
+              "stays": 0
+            },
+            {
+              "name": "Patrick OBrien",
+              "spend": 8,
+              "tier": "Bronze",
+              "stays": 1
+            },
+            {
+              "name": "Maria Santos-Garcia",
+              "spend": 145,
+              "tier": "Silver",
+              "stays": 0
+            },
+            {
+              "name": "Smith",
+              "spend": 175,
+              "tier": "Silver",
+              "stays": 0
+            },
+            {
+              "name": "Dr. Emmett Brown",
+              "spend": 35,
+              "tier": "Bronze",
+              "stays": 1
+            },
+            {
+              "name": "Bob Smith",
+              "spend": 195,
+              "tier": "Silver",
+              "stays": 0
+            },
+            {
+              "name": "David Tennant",
+              "spend": 100,
+              "tier": "Silver",
+              "stays": 1
+            },
+            {
+              "name": "Alice Wonderland",
+              "spend": 100,
+              "tier": "Silver",
+              "stays": 0
+            },
+            {
+              "name": "Maria Test",
+              "spend": 40,
+              "tier": "Bronze",
+              "stays": 0
+            }
+          ],
+          "orphan_transactions": [
+            {
+              "id": 9,
+              "name": "JOSE GARCIA",
+              "amount": "15.00",
+              "item": "Minibar"
+            },
+            {
+              "id": 14,
+              "name": "Jim Halpert",
+              "amount": "65.00",
+              "item": "Restaurant Bill"
+            },
+            {
+              "id": 15,
+              "name": "Pam Beesly",
+              "amount": "120.00",
+              "item": "Spa Treatment"
+            },
+            {
+              "id": 16,
+              "name": "Dwight Schrute",
+              "amount": "80.00",
+              "item": "Bar Tab"
+            },
+            {
+              "id": 17,
+              "name": "Random Walker",
+              "amount": "5.00",
+              "item": "Coffee"
+            },
+            {
+              "id": 18,
+              "name": "  ",
+              "amount": "5.00",
+              "item": "Walk-in Coffee"
+            },
+            {
+              "id": 20,
+              "name": "SMITH",
+              "amount": "25.00",
+              "item": "Lunch"
+            },
+            {
+              "id": 29,
+              "name": "Jim Halpert",
+              "amount": "35.00",
+              "item": null
+            }
+          ]
+        }
+      },
+      "elapsed_ms": 208,
+      "golden_records": [
+        {
+          "mdm_id": 1,
+          "clean_name": "Bob Smith",
+          "pms_guest_id": 1,
+          "total_pos_spend": "195.00",
+          "match_confidence": "44.00",
+          "loyalty_tier": "Silver",
+          "total_stays": 0,
+          "total_nights": 4,
+          "last_updated": "2026-12-31T08:34:30.000Z"
+        },
+        {
+          "mdm_id": 18,
+          "clean_name": "Bob Smith",
+          "pms_guest_id": 18,
+          "total_pos_spend": "195.00",
+          "match_confidence": "44.00",
+          "loyalty_tier": "Silver",
+          "total_stays": 0,
+          "total_nights": 0,
+          "last_updated": "2026-12-31T08:34:30.000Z"
+        },
+        {
+          "mdm_id": 5,
+          "clean_name": "Robert Smithers",
+          "pms_guest_id": 5,
+          "total_pos_spend": "175.00",
+          "match_confidence": "45.00",
+          "loyalty_tier": "Silver",
+          "total_stays": 0,
+          "total_nights": 0,
+          "last_updated": "2026-12-31T08:34:30.000Z"
+        },
+        {
+          "mdm_id": 6,
+          "clean_name": "Bobby Smith",
+          "pms_guest_id": 6,
+          "total_pos_spend": "175.00",
+          "match_confidence": "53.00",
+          "loyalty_tier": "Silver",
+          "total_stays": 0,
+          "total_nights": 0,
+          "last_updated": "2026-12-31T08:34:30.000Z"
+        },
+        {
+          "mdm_id": 16,
+          "clean_name": "Smith",
+          "pms_guest_id": 16,
+          "total_pos_spend": "175.00",
+          "match_confidence": "57.00",
+          "loyalty_tier": "Silver",
+          "total_stays": 0,
+          "total_nights": 2,
+          "last_updated": "2026-12-31T08:34:30.000Z"
+        },
+        {
+          "mdm_id": 2,
+          "clean_name": "Sarah Connor",
+          "pms_guest_id": 2,
+          "total_pos_spend": "160.00",
+          "match_confidence": "100.00",
+          "loyalty_tier": "Silver",
+          "total_stays": 0,
+          "total_nights": 4,
+          "last_updated": "2026-12-31T08:34:30.000Z"
+        },
+        {
+          "mdm_id": 12,
+          "clean_name": "Jose Garcia",
+          "pms_guest_id": 12,
+          "total_pos_spend": "145.00",
+          "match_confidence": "46.00",
+          "loyalty_tier": "Silver",
+          "total_stays": 0,
+          "total_nights": 3,
+          "last_updated": "2026-12-31T08:34:30.000Z"
+        },
+        {
+          "mdm_id": 15,
+          "clean_name": "Maria Santos-Garcia",
+          "pms_guest_id": 15,
+          "total_pos_spend": "145.00",
+          "match_confidence": "46.00",
+          "loyalty_tier": "Silver",
+          "total_stays": 0,
+          "total_nights": 3,
+          "last_updated": "2026-12-31T08:34:30.000Z"
+        },
+        {
+          "mdm_id": 7,
+          "clean_name": "Michal Scott",
+          "pms_guest_id": 7,
+          "total_pos_spend": "130.00",
+          "match_confidence": "50.00",
+          "loyalty_tier": "Silver",
+          "total_stays": 0,
+          "total_nights": 0,
+          "last_updated": "2026-12-31T08:34:30.000Z"
+        },
+        {
+          "mdm_id": 3,
+          "clean_name": "Michael Scott",
+          "pms_guest_id": 3,
+          "total_pos_spend": "130.00",
+          "match_confidence": "47.00",
+          "loyalty_tier": "Silver",
+          "total_stays": 0,
+          "total_nights": 4,
+          "last_updated": "2026-12-31T08:34:30.000Z"
+        },
+        {
+          "mdm_id": 19,
+          "clean_name": "David Tennant",
+          "pms_guest_id": 19,
+          "total_pos_spend": "100.00",
+          "match_confidence": "95.00",
+          "loyalty_tier": "Silver",
+          "total_stays": 1,
+          "total_nights": 6,
+          "last_updated": "2026-12-31T08:34:30.000Z"
+        },
+        {
+          "mdm_id": 20,
+          "clean_name": "Alice Wonderland",
+          "pms_guest_id": 20,
+          "total_pos_spend": "100.00",
+          "match_confidence": "44.00",
+          "loyalty_tier": "Silver",
+          "total_stays": 0,
+          "total_nights": 2,
+          "last_updated": "2026-12-31T08:34:30.000Z"
+        },
+        {
+          "mdm_id": 13,
+          "clean_name": "Bruce Lee",
+          "pms_guest_id": 13,
+          "total_pos_spend": "45.00",
+          "match_confidence": "100.00",
+          "loyalty_tier": "Bronze",
+          "total_stays": 0,
+          "total_nights": 3,
+          "last_updated": "2026-12-31T08:34:30.000Z"
+        },
+        {
+          "mdm_id": 21,
+          "clean_name": "Maria Test",
+          "pms_guest_id": 21,
+          "total_pos_spend": "40.00",
+          "match_confidence": "100.00",
+          "loyalty_tier": "Bronze",
+          "total_stays": 0,
+          "total_nights": 3,
+          "last_updated": "2026-12-31T08:34:30.000Z"
+        },
+        {
+          "mdm_id": 17,
+          "clean_name": "Dr. Emmett Brown",
+          "pms_guest_id": 17,
+          "total_pos_spend": "35.00",
+          "match_confidence": "60.00",
+          "loyalty_tier": "Bronze",
+          "total_stays": 1,
+          "total_nights": 5,
+          "last_updated": "2026-12-31T08:34:30.000Z"
+        },
+        {
+          "mdm_id": 4,
+          "clean_name": "John Doe",
+          "pms_guest_id": 4,
+          "total_pos_spend": "20.00",
+          "match_confidence": "50.00",
+          "loyalty_tier": "Bronze",
+          "total_stays": 0,
+          "total_nights": 4,
+          "last_updated": "2026-12-31T08:34:30.000Z"
+        },
+        {
+          "mdm_id": 14,
+          "clean_name": "Patrick OBrien",
+          "pms_guest_id": 14,
+          "total_pos_spend": "8.00",
+          "match_confidence": "59.00",
+          "loyalty_tier": "Bronze",
+          "total_stays": 1,
+          "total_nights": 2,
+          "last_updated": "2026-12-31T08:34:30.000Z"
+        },
+        {
+          "mdm_id": 9,
+          "clean_name": "Test Guest",
+          "pms_guest_id": 9,
+          "total_pos_spend": "0.00",
+          "match_confidence": "100.00",
+          "loyalty_tier": "Bronze",
+          "total_stays": 0,
+          "total_nights": 0,
+          "last_updated": "2026-12-31T08:34:30.000Z"
+        },
+        {
+          "mdm_id": 8,
+          "clean_name": "JOHN DOE",
+          "pms_guest_id": 8,
+          "total_pos_spend": "0.00",
+          "match_confidence": "100.00",
+          "loyalty_tier": "Bronze",
+          "total_stays": 0,
+          "total_nights": 0,
+          "last_updated": "2026-12-31T08:34:30.000Z"
+        },
+        {
+          "mdm_id": 11,
+          "clean_name": "Mr. & Mrs. Anderson",
+          "pms_guest_id": 11,
+          "total_pos_spend": "0.00",
+          "match_confidence": "100.00",
+          "loyalty_tier": "Bronze",
+          "total_stays": 0,
+          "total_nights": 3,
+          "last_updated": "2026-12-31T08:34:30.000Z"
+        },
+        {
+          "mdm_id": 10,
+          "clean_name": "Ana Reyes",
+          "pms_guest_id": 10,
+          "total_pos_spend": "-100.00",
+          "match_confidence": "100.00",
+          "loyalty_tier": "Bronze",
+          "total_stays": 0,
+          "total_nights": 3,
+          "last_updated": "2026-12-31T08:34:30.000Z"
+        }
+      ],
+      "summary": {
+        "total_guests_processed": 21,
+        "orphans_flagged": 8,
+        "highest_spend": {
+          "mdm_id": 1,
+          "clean_name": "Bob Smith",
+          "pms_guest_id": 1,
+          "total_pos_spend": "195.00",
+          "match_confidence": "44.00",
+          "loyalty_tier": "Silver",
+          "total_stays": 0,
+          "total_nights": 4,
+          "last_updated": "2026-12-31T08:34:30.000Z"
+        },
+        "lowest_confidence": {
+          "mdm_id": 1,
+          "clean_name": "Bob Smith",
+          "pms_guest_id": 1,
+          "total_pos_spend": "195.00",
+          "match_confidence": "44.00",
+          "loyalty_tier": "Silver",
+          "total_stays": 0,
+          "total_nights": 4,
+          "last_updated": "2026-12-31T08:34:30.000Z"
+        },
+        "tiers": {
+          "Silver": 12,
+          "Bronze": 9
+        },
+        "bob_smith_golden_records": 2
+      }
+    },
+    "task8": {
+      "unsafe": {
+        "http_status": 200,
+        "body": {
+          "mode": "unsafe",
+          "before": 0,
+          "after": 50,
+          "expected_delta": 125,
+          "actual_delta": 50,
+          "lost_update": true,
+          "explanation": "LOST UPDATE: Both terminals read the same starting value. The last write overwrote the first."
+        }
+      },
+      "safe": {
+        "http_status": 200,
+        "body": {
+          "mode": "safe",
+          "before": 0,
+          "after": 125,
+          "expected_delta": 125,
+          "actual_delta": 125,
+          "lost_update": false,
+          "explanation": "Clean race: atomic UPDATE prevented the lost update."
+        }
+      },
+      "sarah_folio_after_safe": "125.00"
+    },
+    "task9": {
+      "receipts": {
+        "1": {
+          "http_status": 200,
+          "body": {
+            "message": "Checkout receipt generated",
+            "receipt": {
+              "clean_name": "Bob Smith",
+              "mdm_pos_spend": "195.00",
+              "match_confidence": "44.00",
+              "loyalty_tier": "Silver",
+              "total_stays": 0,
+              "total_nights": 4,
+              "reservation_id": 3,
+              "room_number": "104",
+              "room_type": "Standard",
+              "rate_per_night": "120.00",
+              "check_in_date": "2026-11-11T16:00:00.000Z",
+              "check_out_date": "2026-11-15T16:00:00.000Z",
+              "total_amount": "480.00",
+              "folio_charges": "60.00",
+              "grand_total": "540.00"
+            },
+            "note": "Generated via cross-database JOIN - data virtualized, not copied"
+          }
+        },
+        "2": {
+          "http_status": 200,
+          "body": {
+            "message": "Checkout receipt generated",
+            "receipt": {
+              "clean_name": "Sarah Connor",
+              "mdm_pos_spend": "160.00",
+              "match_confidence": "100.00",
+              "loyalty_tier": "Silver",
+              "total_stays": 0,
+              "total_nights": 4,
+              "reservation_id": 1,
+              "room_number": "101",
+              "room_type": "Standard",
+              "rate_per_night": "120.00",
+              "check_in_date": "2026-11-09T16:00:00.000Z",
+              "check_out_date": "2026-11-13T16:00:00.000Z",
+              "total_amount": "480.00",
+              "folio_charges": "125.00",
+              "grand_total": "605.00"
+            },
+            "note": "Generated via cross-database JOIN - data virtualized, not copied"
+          }
+        },
+        "9": {
+          "http_status": 404,
+          "body": {
+            "error": "No active reservation found for this guest"
+          }
+        },
+        "18": {
+          "http_status": 404,
+          "body": {
+            "error": "No active reservation found for this guest"
+          }
+        }
+      },
+      "relevant_golden_records": [
+        {
+          "mdm_id": 1,
+          "clean_name": "Bob Smith",
+          "pms_guest_id": 1,
+          "total_pos_spend": "195.00",
+          "match_confidence": "44.00",
+          "loyalty_tier": "Silver",
+          "total_stays": 0,
+          "total_nights": 4
+        },
+        {
+          "mdm_id": 2,
+          "clean_name": "Sarah Connor",
+          "pms_guest_id": 2,
+          "total_pos_spend": "160.00",
+          "match_confidence": "100.00",
+          "loyalty_tier": "Silver",
+          "total_stays": 0,
+          "total_nights": 4
+        },
+        {
+          "mdm_id": 9,
+          "clean_name": "Test Guest",
+          "pms_guest_id": 9,
+          "total_pos_spend": "0.00",
+          "match_confidence": "100.00",
+          "loyalty_tier": "Bronze",
+          "total_stays": 0,
+          "total_nights": 0
+        },
+        {
+          "mdm_id": 18,
+          "clean_name": "Bob Smith",
+          "pms_guest_id": 18,
+          "total_pos_spend": "195.00",
+          "match_confidence": "44.00",
+          "loyalty_tier": "Silver",
+          "total_stays": 0,
+          "total_nights": 0
+        }
+      ],
+      "relevant_reservations": [
+        {
+          "id": 3,
+          "guest_id": 1,
+          "guest_name": "Bob Smith",
+          "status": "Checked-In",
+          "total_amount": "480.00",
+          "folio_charges": "60.00",
+          "room_number": "104",
+          "rate_per_night": "120.00"
+        },
+        {
+          "id": 1,
+          "guest_id": 2,
+          "guest_name": "Sarah Connor",
+          "status": "Checked-In",
+          "total_amount": "480.00",
+          "folio_charges": "125.00",
+          "room_number": "101",
+          "rate_per_night": "120.00"
+        }
+      ]
+    },
+    "task10": {
+      "without_idempotency": {
+        "before": "0.00",
+        "after": "40.00",
+        "increased_by": 40,
+        "first": {
+          "http_status": 200,
+          "body": {
+            "success": true,
+            "message": "$20 charged to Sarah Connor (100% match)",
+            "matched_to": "Sarah Connor",
+            "confidence": 100,
+            "room_number": "101"
+          }
+        },
+        "second": {
+          "http_status": 200,
+          "body": {
+            "success": true,
+            "message": "$20 charged to Sarah Connor (100% match)",
+            "matched_to": "Sarah Connor",
+            "confidence": 100,
+            "room_number": "101"
+          }
+        }
+      },
+      "with_idempotency": {
+        "before": "0.00",
+        "after": "20.00",
+        "increased_by": 20,
+        "first": {
+          "http_status": 200,
+          "body": {
+            "success": true,
+            "message": "$20 charged to Sarah Connor (100% match)",
+            "matched_to": "Sarah Connor",
+            "confidence": 100,
+            "room_number": "101"
+          }
+        },
+        "second": {
+          "http_status": 200,
+          "body": {
+            "success": true,
+            "idempotent": true,
+            "message": "Duplicate request ignored (idempotent)",
+            "existing_transaction_id": 39
+          }
+        },
+        "second_message": "Duplicate request ignored (idempotent)"
+      },
+      "new_transactions": [
+        {
+          "id": 28,
+          "customer_name": "Sarah Connor",
+          "amount": "50.00",
+          "idempotency_key": "task2-20261231083428"
+        },
+        {
+          "id": 29,
+          "customer_name": "Jim Halpert",
+          "amount": "35.00",
+          "idempotency_key": "task3-20261231083428"
+        },
+        {
+          "id": 30,
+          "customer_name": "Maria Test",
+          "amount": "40.00",
+          "idempotency_key": "task4-20261231083428"
+        },
+        {
+          "id": 31,
+          "customer_name": "Bob Smith",
+          "amount": "20.00",
+          "idempotency_key": "task5A-20261231083428"
+        },
+        {
+          "id": 32,
+          "customer_name": "Bobby Smith",
+          "amount": "25.00",
+          "idempotency_key": "task5B-20261231083428"
+        },
+        {
+          "id": 33,
+          "customer_name": "Robert Smith",
+          "amount": "15.00",
+          "idempotency_key": "task5C-20261231083428"
+        },
+        {
+          "id": 34,
+          "customer_name": "M. Scott",
+          "amount": "10.00",
+          "idempotency_key": "task5D-20261231083428"
+        },
+        {
+          "id": 35,
+          "customer_name": "Jose Garcia",
+          "amount": "30.00",
+          "idempotency_key": "task5E-20261231083428"
+        },
+        {
+          "id": 36,
+          "customer_name": "David Tenant",
+          "amount": "25.00",
+          "idempotency_key": "task5F-20261231083428"
+        },
+        {
+          "id": 37,
+          "customer_name": "Sarah Connor",
+          "amount": "20.00",
+          "idempotency_key": "Sarah Connor|20|1798706071048|0.9064446125645843"
+        },
+        {
+          "id": 38,
+          "customer_name": "Sarah Connor",
+          "amount": "20.00",
+          "idempotency_key": "Sarah Connor|20|1798706071094|0.5418430241623212"
+        },
+        {
+          "id": 39,
+          "customer_name": "Sarah Connor",
+          "amount": "20.00",
+          "idempotency_key": "task10-idem-20261231083428"
+        }
+      ],
+      "idempotent_events": [
+        {
+          "id": 41,
+          "event_type": "IDEMPOTENT_SKIP",
+          "description": "Duplicate request for \"Sarah Connor\" ($20) ignored",
+          "status": "SUCCESS"
+        }
+      ]
+    },
+    "task11": {
+      "reset": {
+        "http_status": 200,
+        "body": {
+          "success": true,
+          "message": "System reset. Seed data preserved."
+        }
+      },
+      "baseline": {
+        "sarahs_folio": "0.00",
+        "michael_folio": "0.00",
+        "bobs_folio": "0.00"
+      },
+      "responses": [
+        {
+          "label": "Charge 1 - ROBERT SMITH",
+          "customer_name": "ROBERT SMITH",
+          "amount": 80,
+          "response": {
+            "http_status": 200,
+            "body": {
+              "success": "partial",
+              "message": "$80 charged to POS but \"ROBERT SMITH\" not found among checked-in guests.",
+              "pos_transaction_id": 40
+            }
+          }
+        },
+        {
+          "label": "Charge 2 - MICHAEL SCOTT",
+          "customer_name": "MICHAEL SCOTT",
+          "amount": 120,
+          "response": {
+            "http_status": 200,
+            "body": {
+              "success": "partial",
+              "message": "$120 charged to POS but \"MICHAEL SCOTT\" not found among checked-in guests.",
+              "pos_transaction_id": 41
+            }
+          }
+        },
+        {
+          "label": "Charge 3 - Micheal Scott (typo)",
+          "customer_name": "Micheal Scott",
+          "amount": 95,
+          "response": {
+            "http_status": 200,
+            "body": {
+              "success": true,
+              "message": "$95 charged to Michael Scott (73% match)",
+              "matched_to": "Michael Scott",
+              "confidence": 73,
+              "room_number": "103"
+            }
+          }
+        }
+      ],
+      "sync_log": [
+        {
+          "id": 48,
+          "event_type": "SYNC_SUCCESS",
+          "description": "Matched \"Micheal Scott\" to \"Michael Scott\" (73% fuzzy). $95 added to folio.",
+          "source_system": "POS",
+          "target_system": "PMS",
+          "status": "SUCCESS",
+          "metadata": "{\"confidence\":73,\"matched_to\":\"Michael Scott\",\"reservation_id\":2}",
+          "created_at": "2026-12-31T08:34:31.000Z"
+        },
+        {
+          "id": 47,
+          "event_type": "POS_CHARGE",
+          "description": "$95 charged at POS for \"Micheal Scott\"",
+          "source_system": "POS",
+          "target_system": "PMS",
+          "status": "SUCCESS",
+          "metadata": null,
+          "created_at": "2026-12-31T08:34:31.000Z"
+        },
+        {
+          "id": 46,
+          "event_type": "SYNC_FAILED",
+          "description": "Guest \"MICHAEL SCOTT\" not among checked-in guests. $120 stuck in POS.",
+          "source_system": "POS",
+          "target_system": "PMS",
+          "status": "FAILED",
+          "metadata": "{\"transaction_id\":41}",
+          "created_at": "2026-12-31T08:34:31.000Z"
+        },
+        {
+          "id": 45,
+          "event_type": "POS_CHARGE",
+          "description": "$120 charged at POS for \"MICHAEL SCOTT\"",
+          "source_system": "POS",
+          "target_system": "PMS",
+          "status": "SUCCESS",
+          "metadata": null,
+          "created_at": "2026-12-31T08:34:31.000Z"
+        },
+        {
+          "id": 44,
+          "event_type": "SYNC_FAILED",
+          "description": "Guest \"ROBERT SMITH\" not among checked-in guests. $80 stuck in POS.",
+          "source_system": "POS",
+          "target_system": "PMS",
+          "status": "FAILED",
+          "metadata": "{\"transaction_id\":40}",
+          "created_at": "2026-12-31T08:34:31.000Z"
+        },
+        {
+          "id": 43,
+          "event_type": "POS_CHARGE",
+          "description": "$80 charged at POS for \"ROBERT SMITH\"",
+          "source_system": "POS",
+          "target_system": "PMS",
+          "status": "SUCCESS",
+          "metadata": null,
+          "created_at": "2026-12-31T08:34:31.000Z"
+        }
+      ],
+      "pms_data": [
+        {
+          "id": 6,
+          "guest_name": "Ana Reyes",
+          "room_number": "201",
+          "room_type": "Deluxe",
+          "check_in_date": "2026-11-11T16:00:00.000Z",
+          "check_out_date": "2026-11-14T16:00:00.000Z",
+          "total_amount": "540.00",
+          "folio_charges": "0.00",
+          "grand_total": "540.00",
+          "status": "Reserved"
+        },
+        {
+          "id": 9,
+          "guest_name": "Maria Santos-Garcia",
+          "room_number": "102",
+          "room_type": "Standard",
+          "check_in_date": "2026-11-12T16:00:00.000Z",
+          "check_out_date": "2026-11-15T16:00:00.000Z",
+          "total_amount": "330.00",
+          "folio_charges": "0.00",
+          "grand_total": "330.00",
+          "status": "Reserved"
+        },
+        {
+          "id": 8,
+          "guest_name": "Alice Wonderland",
+          "room_number": "203",
+          "room_type": "Deluxe",
+          "check_in_date": "2026-11-12T16:00:00.000Z",
+          "check_out_date": "2026-11-14T16:00:00.000Z",
+          "total_amount": "360.00",
+          "folio_charges": "0.00",
+          "grand_total": "360.00",
+          "status": "Reserved"
+        },
+        {
+          "id": 7,
+          "guest_name": "David Tennant",
+          "room_number": "202",
+          "room_type": "Deluxe",
+          "check_in_date": "2026-11-14T16:00:00.000Z",
+          "check_out_date": "2026-11-17T16:00:00.000Z",
+          "total_amount": "540.00",
+          "folio_charges": "0.00",
+          "grand_total": "540.00",
+          "status": "Reserved"
+        },
+        {
+          "id": 10,
+          "guest_name": "Mr. & Mrs. Anderson",
+          "room_number": "301",
+          "room_type": "Suite",
+          "check_in_date": "2026-11-16T16:00:00.000Z",
+          "check_out_date": "2026-11-19T16:00:00.000Z",
+          "total_amount": "840.00",
+          "folio_charges": "0.00",
+          "grand_total": "840.00",
+          "status": "Reserved"
+        },
+        {
+          "id": 4,
+          "guest_name": "John Doe",
+          "room_number": "105",
+          "room_type": "Standard",
+          "check_in_date": "2026-11-08T16:00:00.000Z",
+          "check_out_date": "2026-11-12T16:00:00.000Z",
+          "total_amount": "480.00",
+          "folio_charges": "0.00",
+          "grand_total": "480.00",
+          "status": "Checked-In"
+        },
+        {
+          "id": 1,
+          "guest_name": "Sarah Connor",
+          "room_number": "101",
+          "room_type": "Standard",
+          "check_in_date": "2026-11-09T16:00:00.000Z",
+          "check_out_date": "2026-11-13T16:00:00.000Z",
+          "total_amount": "480.00",
+          "folio_charges": "0.00",
+          "grand_total": "480.00",
+          "status": "Checked-In"
+        },
+        {
+          "id": 5,
+          "guest_name": "Jose Garcia",
+          "room_number": "101",
+          "room_type": "Standard",
+          "check_in_date": "2026-11-10T16:00:00.000Z",
+          "check_out_date": "2026-11-13T16:00:00.000Z",
+          "total_amount": "330.00",
+          "folio_charges": "0.00",
+          "grand_total": "330.00",
+          "status": "Checked-In"
+        },
+        {
+          "id": 2,
+          "guest_name": "Michael Scott",
+          "room_number": "103",
+          "room_type": "Standard",
+          "check_in_date": "2026-11-10T16:00:00.000Z",
+          "check_out_date": "2026-11-14T16:00:00.000Z",
+          "total_amount": "480.00",
+          "folio_charges": "95.00",
+          "grand_total": "575.00",
+          "status": "Checked-In"
+        },
+        {
+          "id": 3,
+          "guest_name": "Bob Smith",
+          "room_number": "104",
+          "room_type": "Standard",
+          "check_in_date": "2026-11-11T16:00:00.000Z",
+          "check_out_date": "2026-11-15T16:00:00.000Z",
+          "total_amount": "480.00",
+          "folio_charges": "0.00",
+          "grand_total": "480.00",
+          "status": "Checked-In"
+        },
+        {
+          "id": 16,
+          "guest_name": "Maria Test",
+          "room_number": "105",
+          "room_type": "Standard",
+          "check_in_date": "2026-12-31T16:00:00.000Z",
+          "check_out_date": "2027-01-03T16:00:00.000Z",
+          "total_amount": "360.00",
+          "folio_charges": "0.00",
+          "grand_total": "360.00",
+          "status": "Checked-In"
+        }
+      ],
+      "folios": [
+        {
+          "guest_name": "Sarah Connor",
+          "folio_charges": "0.00"
+        },
+        {
+          "guest_name": "Michael Scott",
+          "folio_charges": "95.00"
+        },
+        {
+          "guest_name": "Bob Smith",
+          "folio_charges": "0.00"
+        },
+        {
+          "guest_name": "John Doe",
+          "folio_charges": "0.00"
+        },
+        {
+          "guest_name": "Jose Garcia",
+          "folio_charges": "0.00"
+        },
+        {
+          "guest_name": "Maria Test",
+          "folio_charges": "0.00"
+        }
+      ]
+    },
+    "task111": {
+      "before_reset": {
+        "sarahs_folio": "0.00",
+        "michaels_folio": "95.00",
+        "total_sync_events": 6,
+        "mdm_golden_records": 0
+      },
+      "reset": {
+        "http_status": 200,
+        "body": {
+          "success": true,
+          "message": "System reset. Seed data preserved."
+        }
+      },
+      "verification_query_results": {
+        "guests": 21,
+        "reservations": 16,
+        "seed_pos_transactions": 25,
+        "golden_records": 0,
+        "sync_events": 1,
+        "dynamic_reservation_present": 1,
+        "test_guest_present": 1,
+        "room5_status": "Occupied"
+      }
+    }
+  },
+  "finished_at": "2026-12-31T08:34:31.504Z"
+}

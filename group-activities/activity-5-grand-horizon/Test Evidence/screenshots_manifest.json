@@ -1,0 +1,190 @@
+{
+  "activity": "SIA 101 Activity 5",
+  "student": "Mariel Kimberly B. Novio",
+  "screenshot_count": 26,
+  "screenshots": [
+    {
+      "file": "01_Dashboard_KPIs_and_Charts.png",
+      "width": 1600,
+      "height": 1000,
+      "bytes": 85052,
+      "sha256": "b1e7d09c19e948c05724576a6bd42329762a68a6c4b258b5cb755dc0b2c7936e"
+    },
+    {
+      "file": "02_Bookings_15_Seeded_Reservations.png",
+      "width": 1600,
+      "height": 1042,
+      "bytes": 105825,
+      "sha256": "684c42122d65ffbc748c600091a456949a8d2f5d4005373a450141e9c89744d4"
+    },
+    {
+      "file": "03_Rooms_Color_Coded_Statuses.png",
+      "width": 1600,
+      "height": 1000,
+      "bytes": 91308,
+      "sha256": "56bf3e319eb9f333dfe21c72e1bf727934eb6afeba8b2377732b448b3dbf522b"
+    },
+    {
+      "file": "04_Task2_Sarah_Connor_POS_Success.png",
+      "width": 1600,
+      "height": 1000,
+      "bytes": 53221,
+      "sha256": "5d0b7ae8619facf27b80b0352f325e2e562fd07bf9a3ba699f281d30f811be48"
+    },
+    {
+      "file": "05_Task2_Green_Sync_Event.png",
+      "width": 1600,
+      "height": 1000,
+      "bytes": 44822,
+      "sha256": "1f9a90110d2bb738b00b7d0a7850355527a0e661aab127f21c25349023bf6960"
+    },
+    {
+      "file": "06_Task3_Jim_Halpert_POS_Failure.png",
+      "width": 1600,
+      "height": 1000,
+      "bytes": 52526,
+      "sha256": "0179305e6cc7ca7b80c51b5ebc71888d1f0ba498122a4ecd27bc3dc09d5be482"
+    },
+    {
+      "file": "07_Task3_Red_Sync_Event.png",
+      "width": 1600,
+      "height": 1000,
+      "bytes": 53867,
+      "sha256": "8b2768bc9d63af636a0df76de826ac668e2c2cd31e05ab6b5ba8ce0b98515d99"
+    },
+    {
+      "file": "08_Task4_New_Booking_Toast.png",
+      "width": 1600,
+      "height": 1000,
+      "bytes": 115996,
+      "sha256": "ba396a081f8dcba717c57da7f3ac4090ffcbb6300c807de3d0b13fad72e97863"
+    },
+    {
+      "file": "09_Task4_Check_In_Success.png",
+      "width": 1600,
+      "height": 1000,
+      "bytes": 114460,
+      "sha256": "a923d915ba2ffa446a639a3c6bf65c359954f418ccd0b8b5d17145682531da26"
+    },
+    {
+      "file": "10_Task4_POS_Maria_Test_Refresh.png",
+      "width": 1600,
+      "height": 1000,
+      "bytes": 53782,
+      "sha256": "2792dfb84f09e42cac43d4fd444fd9cd5ec40f534fc2bcef3ab3c25dac457511"
+    },
+    {
+      "file": "11a_Task5A_Bob_Smith.png",
+      "width": 1600,
+      "height": 1000,
+      "bytes": 54622,
+      "sha256": "1f5cec27be4e58ef7352d92285318245fc11b28406c448342c23eaa72e38a0da"
+    },
+    {
+      "file": "11b_Task5B_Bobby_Smith.png",
+      "width": 1600,
+      "height": 1000,
+      "bytes": 54294,
+      "sha256": "bd7d90cc4ba5a44484b35320f731292243a1f18bed4b0e589940dc2a42c96f7e"
+    },
+    {
+      "file": "11c_Task5C_Robert_Smith.png",
+      "width": 1600,
+      "height": 1000,
+      "bytes": 54078,
+      "sha256": "a375e9505326b32192f46b80ad6804de99054efb7941cf3668ce5851b974955f"
+    },
+    {
+      "file": "11d_Task5D_M_Scott.png",
+      "width": 1600,
+      "height": 1000,
+      "bytes": 54007,
+      "sha256": "360fc4ef68ac042cf4e3019a382765e5958e8439a8a9be07d047c83e2394a9a1"
+    },
+    {
+      "file": "11e_Task5E_Jose_Garcia.png",
+      "width": 1600,
+      "height": 1000,
+      "bytes": 54712,
+      "sha256": "3eb3a02b05a866ed4ccc7b9eefdbefa36c1d58c1bf069dbbd2d24ea7615b84f5"
+    },
+    {
+      "file": "11f_Task5F_David_Tenant.png",
+      "width": 1600,
+      "height": 1000,
+      "bytes": 54524,
+      "sha256": "1c34c8b6aaace6ddcccf271154c4f27b726854ac6302f86cd7a246a8eaf7150a"
+    },
+    {
+      "file": "12_Task6_ETL_Completion_Toast.png",
+      "width": 1600,
+      "height": 1000,
+      "bytes": 74118,
+      "sha256": "cf03917902e39aba488aebe9e827b3a41df2a2aba2dbd1f2dae13359c8d819db"
+    },
+    {
+      "file": "13_Task6_MDM_Golden_Records.png",
+      "width": 1600,
+      "height": 1000,
+      "bytes": 68899,
+      "sha256": "29147b913b7ce3fc0e2174548ff9d3ae25288b55d10731281800ad7d9e019b62"
+    },
+    {
+      "file": "14_Task7_Data_Quality_Table_Part_1.png",
+      "width": 1158,
+      "height": 1638,
+      "bytes": 272393,
+      "sha256": "a3ca8e8bb00dabf4d0faeae3440eaa8f2c85303ac6c3cf03bde3557bd0eb5855"
+    },
+    {
+      "file": "15_Task7_Data_Quality_Table_Part_2.png",
+      "width": 1158,
+      "height": 1638,
+      "bytes": 323469,
+      "sha256": "6e056b5452b2d327339715e94802e76016979847553eb46241f97091020a2125"
+    },
+    {
+      "file": "16_Task8A_Unsafe_Race_Lost_Update.png",
+      "width": 1600,
+      "height": 1000,
+      "bytes": 65974,
+      "sha256": "843a5d59153bc76338c68e837d7e07288e1d66d4364ea46fe507f7e1d12bbac1"
+    },
+    {
+      "file": "17_Task8B_Safe_Race_No_Lost_Update.png",
+      "width": 1600,
+      "height": 1000,
+      "bytes": 64678,
+      "sha256": "622e1c7a6d9f8703f77db680de0adbd22cf60d6b0b32aa29df3d92f01da48224"
+    },
+    {
+      "file": "18_Task9_Checkout_Receipt_JSON.png",
+      "width": 1600,
+      "height": 1000,
+      "bytes": 86671,
+      "sha256": "a04540000b3ecf25aefb5f0a5996ee6b2fab9acdd3069cee5d9bfe42d9e67035"
+    },
+    {
+      "file": "19_Task11_External_Charge_Results.png",
+      "width": 1600,
+      "height": 1670,
+      "bytes": 215010,
+      "sha256": "7b7f3d27dc6c47ecebcca105aafe154dcf5e3999a40b879bbf31a6295ea8b5b6"
+    },
+    {
+      "file": "20_Task11_Sync_Log_Verification.png",
+      "width": 1600,
+      "height": 1000,
+      "bytes": 176798,
+      "sha256": "b9f29785ece809e847c6d4a16a2fe5a8c5bf2eef5389af5fa48758aba84d736f"
+    },
+    {
+      "file": "21_Task11_PMS_Folio_Verification.png",
+      "width": 1600,
+      "height": 1198,
+      "bytes": 172583,
+      "sha256": "a38f64e6cc85fd15fbb2d44730ecf4de2a70fe1f1d5ee90dbbf9b08dac735faa"
+    }
+  ],
+  "note": "26 PNG evidence images covering all 15 required categories. Full application screenshots use localhost; Task 7 is rendered from the completed worksheet PDF pages 75-76; Task 11 is the API test report generated from the actual observed responses."
+}

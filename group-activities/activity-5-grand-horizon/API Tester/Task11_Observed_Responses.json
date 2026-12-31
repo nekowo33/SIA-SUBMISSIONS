@@ -1,0 +1,137 @@
+{
+  "observed_at": "2026-12-31T08:34:28.815Z",
+  "method": "POST",
+  "endpoint": "http://localhost:3000/api/pos/charge",
+  "note": "Actual responses from the activity run. string-similarity is case-sensitive; all-caps inputs scored 0 against title-case PMS names, so Charges 1 and 2 were not posted to PMS.",
+  "responses": [
+    {
+      "label": "Charge 1 - ROBERT SMITH",
+      "customer_name": "ROBERT SMITH",
+      "amount": 80,
+      "response": {
+        "http_status": 200,
+        "body": {
+          "success": "partial",
+          "message": "$80 charged to POS but \"ROBERT SMITH\" not found among checked-in guests.",
+          "pos_transaction_id": 40
+        }
+      }
+    },
+    {
+      "label": "Charge 2 - MICHAEL SCOTT",
+      "customer_name": "MICHAEL SCOTT",
+      "amount": 120,
+      "response": {
+        "http_status": 200,
+        "body": {
+          "success": "partial",
+          "message": "$120 charged to POS but \"MICHAEL SCOTT\" not found among checked-in guests.",
+          "pos_transaction_id": 41
+        }
+      }
+    },
+    {
+      "label": "Charge 3 - Micheal Scott (typo)",
+      "customer_name": "Micheal Scott",
+      "amount": 95,
+      "response": {
+        "http_status": 200,
+        "body": {
+          "success": true,
+          "message": "$95 charged to Michael Scott (73% match)",
+          "matched_to": "Michael Scott",
+          "confidence": 73,
+          "room_number": "103"
+        }
+      }
+    }
+  ],
+  "sync_log": [
+    {
+      "id": 48,
+      "event_type": "SYNC_SUCCESS",
+      "description": "Matched \"Micheal Scott\" to \"Michael Scott\" (73% fuzzy). $95 added to folio.",
+      "source_system": "POS",
+      "target_system": "PMS",
+      "status": "SUCCESS",
+      "metadata": "{\"confidence\":73,\"matched_to\":\"Michael Scott\",\"reservation_id\":2}",
+      "created_at": "2026-12-31T08:34:31.000Z"
+    },
+    {
+      "id": 47,
+      "event_type": "POS_CHARGE",
+      "description": "$95 charged at POS for \"Micheal Scott\"",
+      "source_system": "POS",
+      "target_system": "PMS",
+      "status": "SUCCESS",
+      "metadata": null,
+      "created_at": "2026-12-31T08:34:31.000Z"
+    },
+    {
+      "id": 46,
+      "event_type": "SYNC_FAILED",
+      "description": "Guest \"MICHAEL SCOTT\" not among checked-in guests. $120 stuck in POS.",
+      "source_system": "POS",
+      "target_system": "PMS",
+      "status": "FAILED",
+      "metadata": "{\"transaction_id\":41}",
+      "created_at": "2026-12-31T08:34:31.000Z"
+    },
+    {
+      "id": 45,
+      "event_type": "POS_CHARGE",
+      "description": "$120 charged at POS for \"MICHAEL SCOTT\"",
+      "source_system": "POS",
+      "target_system": "PMS",
+      "status": "SUCCESS",
+      "metadata": null,
+      "created_at": "2026-12-31T08:34:31.000Z"
+    },
+    {
+      "id": 44,
+      "event_type": "SYNC_FAILED",
+      "description": "Guest \"ROBERT SMITH\" not among checked-in guests. $80 stuck in POS.",
+      "source_system": "POS",
+      "target_system": "PMS",
+      "status": "FAILED",
+      "metadata": "{\"transaction_id\":40}",
+      "created_at": "2026-12-31T08:34:31.000Z"
+    },
+    {
+      "id": 43,
+      "event_type": "POS_CHARGE",
+      "description": "$80 charged at POS for \"ROBERT SMITH\"",
+      "source_system": "POS",
+      "target_system": "PMS",
+      "status": "SUCCESS",
+      "metadata": null,
+      "created_at": "2026-12-31T08:34:31.000Z"
+    }
+  ],
+  "checked_in_folios": [
+    {
+      "guest_name": "Sarah Connor",
+      "folio_charges": "0.00"
+    },
+    {
+      "guest_name": "Michael Scott",
+      "folio_charges": "95.00"
+    },
+    {
+      "guest_name": "Bob Smith",
+      "folio_charges": "0.00"
+    },
+    {
+      "guest_name": "John Doe",
+      "folio_charges": "0.00"
+    },
+    {
+      "guest_name": "Jose Garcia",
+      "folio_charges": "0.00"
+    },
+    {
+      "guest_name": "Maria Test",
+      "folio_charges": "0.00"
+    }
+  ]
+}
