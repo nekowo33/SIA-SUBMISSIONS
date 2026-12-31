@@ -1,0 +1,108 @@
+:root {
+  --navy: #111844;
+  --indigo: #4B5694;
+  --steel: #7288AE;
+  --cream: #EAE0CF;
+  --cream-soft: #F3ECDF;
+  --error: #B3261E;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "Manrope", system-ui, "Segoe UI", sans-serif;
+  background: var(--cream);
+  color: var(--navy);
+  line-height: 1.5;
+}
+h1, h2 { font-family: "Fraunces", Georgia, serif; font-weight: 600; margin: 0; }
+h1 { font-size: 1.9rem; }
+h2 { font-size: 1.25rem; margin-bottom: .35rem; }
+.muted { color: var(--indigo); margin: 0 0 1rem; }
+
+/* ---------- Login ---------- */
+.login-wrap { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; }
+.login-brand {
+  background: var(--navy); color: var(--cream);
+  padding: 3rem; display: flex; flex-direction: column; justify-content: flex-end;
+}
+.login-brand h1 { font-size: clamp(2.4rem, 5vw, 4rem); line-height: 1.05; max-width: 12ch; }
+.login-brand p { color: var(--steel); max-width: 34ch; margin: 1rem 0 0; }
+.login-form { display: grid; place-items: center; padding: 2rem; }
+.login-form .panel { width: 100%; max-width: 380px; }
+
+label { display: block; margin-bottom: 1rem; font-weight: 600; font-size: .9rem; }
+input {
+  width: 100%; margin-top: .35rem; padding: .75rem .9rem;
+  font: inherit; color: var(--navy);
+  background: var(--cream-soft); border: 1.5px solid var(--steel); border-radius: 8px;
+}
+input:focus-visible { outline: 3px solid var(--indigo); outline-offset: 1px; }
+
+.btn {
+  font: inherit; font-weight: 700; cursor: pointer;
+  border: 0; border-radius: 8px; padding: .75rem 1.1rem;
+}
+.btn.primary { width: 100%; background: var(--navy); color: var(--cream); }
+.btn.primary:hover { background: var(--indigo); }
+.btn.ghost { background: transparent; color: var(--cream); border: 1.5px solid var(--steel); }
+.btn.ghost:hover { background: var(--indigo); }
+.btn:focus-visible { outline: 3px solid var(--steel); outline-offset: 2px; }
+
+.msg { min-height: 1.3rem; margin: .8rem 0 0; font-size: .9rem; font-weight: 600; }
+.msg.error { color: var(--error); }
+.hint {
+  margin-top: 1.5rem; padding: .9rem 1rem; font-size: .85rem;
+  background: var(--cream-soft); border-left: 4px solid var(--steel); border-radius: 4px;
+}
+.hint code { background: var(--cream); padding: .1rem .35rem; border-radius: 4px; }
+
+/* ---------- Dashboards ---------- */
+.topbar {
+  background: var(--navy); color: var(--cream);
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1rem 1.5rem;
+}
+.topbar h1 { font-size: 1.3rem; }
+.container { max-width: 960px; margin: 0 auto; padding: 1.5rem; }
+.card {
+  background: var(--cream-soft); border: 1.5px solid var(--steel);
+  border-radius: 10px; padding: 1.5rem; margin-bottom: 1.25rem;
+}
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: .7rem; border-bottom: 1px solid var(--steel); }
+th { background: var(--navy); color: var(--cream); font-weight: 600; font-size: .9rem; }
+.badge { padding: .15rem .6rem; border-radius: 999px; font-size: .8rem; font-weight: 700; color: var(--cream); }
+.badge.admin { background: var(--navy); }
+.badge.staff { background: var(--indigo); }
+.badge.user  { background: var(--steel); color: var(--navy); }
+ul.tools { margin: 0; padding-left: 1.2rem; }
+
+@media (max-width: 760px) {
+  .login-wrap { grid-template-columns: 1fr; }
+  .login-brand { padding: 2rem 1.5rem; min-height: 38vh; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* ---------- Bigger text ---------- */
+html { font-size: 112.5%; }               /* scales every page ~12% */
+
+.login-form .panel { max-width: 460px; }
+.login-form h2 { font-size: 2.2rem; }
+.login-form .muted { font-size: 1.05rem; }
+label { font-size: 1.05rem; }
+input { font-size: 1.1rem; padding: .9rem 1rem; }
+.btn { font-size: 1.1rem; }
+.btn.primary { padding: .95rem 1.1rem; }
+.msg { font-size: 1rem; }
+.hint { font-size: 1rem; }
+.login-brand p { font-size: 1.25rem; }
+
+/* ---------- Pattern on the navy panel ---------- */
+.login-brand {
+  background-color: var(--navy);
+  background-image:
+    radial-gradient(circle at 20% 15%, rgba(114, 136, 174, .30), transparent 50%),
+    repeating-linear-gradient(45deg,  rgba(114, 136, 174, .18) 0 1px, transparent 1px 32px),
+    repeating-linear-gradient(-45deg, rgba(114, 136, 174, .18) 0 1px, transparent 1px 32px);
+}

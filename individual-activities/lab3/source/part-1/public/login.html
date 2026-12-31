@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="login-wrap">
+    <section class="login-brand">
+      <h1>Role-Based Login</h1>
+      <p>One sign-in. The server sends you to the right dashboard for your role.</p>
+    </section>
+
+    <section class="login-form">
+      <div class="panel">
+        <h2>Sign in</h2>
+        <p class="muted">Use an account created in Postman.</p>
+
+        <form id="loginForm" autocomplete="off" novalidate>
+          <label>Email
+            <input type="email" id="email" placeholder="you@lab.com" />
+          </label>
+          <label>Password
+            <input type="password" id="password" placeholder="At least 6 characters" />
+          </label>
+          <button type="submit" class="btn primary">Log in</button>
+        </form>
+        <p id="msg" class="msg" role="alert"></p>
+
+        <div class="hint">
+          <strong>No accounts yet?</strong><br />
+          Send <code>POST /api/users</code> with
+          <code>name, email, password, role</code>.<br />
+          Roles: <code>admin</code>, <code>staff</code>, <code>user</code>.
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const form = document.getElementById('loginForm');
+    const msg = document.getElementById('msg');
+
+    function showError(text) {
+      msg.textContent = text;
+      msg.className = 'msg error';
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      msg.textContent = '';
+      msg.className = 'msg';
+
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+
+      // Client-side validation (no API call if it fails)
+      if (!email.includes('@')) return showError('Please enter a valid email address.');
+      if (password.length < 6) return showError('Password must be at least 6 characters.');
+
+      try {
+        const res = await fetch('/api/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password })
+        });
+        const data = await res.json();
+
+        if (!res.ok) return showError(data.error || 'Login failed.');
+
+        sessionStorage.setItem('currentUser', JSON.stringify(data.user));
+        window.location.href = data.redirectTo;
+      } catch (err) {
+        showError('Cannot reach the server. Is it running?');
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>Admin Dashboard</h1>
+    <button id="logoutBtn" class="btn ghost">Log out</button>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Welcome, <span id="name"></span></h2>
+      <p class="muted">Signed in as <strong id="email"></strong> <span class="badge admin">admin</span></p>
+    </section>
+    <section class="card">
+      <h2>Registered users</h2>
+      <p class="muted">Accounts currently stored in the server memory.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Role</th></tr></thead>
+          <tbody id="userTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const currentUser = JSON.parse(sessionStorage.getItem('currentUser'));
+
+    // Client-side guard (display only - the server is the real authority)
+    if (!currentUser || currentUser.role !== 'admin') {
+      window.location.href = '/login.html';
+    } else {
+      document.getElementById('name').textContent = currentUser.name;
+      document.getElementById('email').textContent = currentUser.email;
+    }
+
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      sessionStorage.removeItem('currentUser');
+      window.location.href = '/login.html';
+    });
+
+    const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+    async function loadUsers() {
+      const tbody = document.getElementById("userTableBody");
+      try {
+        const res = await fetch("/api/users");
+        const list = await res.json();
+        if (!list.length) {
+          tbody.innerHTML = "<tr><td colspan=\"4\">No users yet. Create one in Postman.</td></tr>";
+          return;
+        }
+        tbody.innerHTML = list.map(u =>
+          "<tr><td>" + esc(u.id) + "</td><td>" + esc(u.name) + "</td><td>" + esc(u.email) +
+          "</td><td><span class=\"badge " + esc(u.role) + "\">" + esc(u.role) + "</span></td></tr>"
+        ).join("");
+      } catch {
+        tbody.innerHTML = "<tr><td colspan=\"4\">Could not load users.</td></tr>";
+      }
+    }
+    if (currentUser && currentUser.role === "admin") loadUsers();
+  </script>
+</body>
+</html>
