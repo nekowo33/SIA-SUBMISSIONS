@@ -1,0 +1,33 @@
+{
+  "name": "accessbridge-rbac-hub",
+  "version": "1.0.0",
+  "description": "SIA 101 Lab 4 - Full-stack RBAC with MySQL, JWT, Redis Pub/Sub and Socket.IO",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "broker": "node tools/redis-broker.js",
+    "test": "node tests/api-smoke-test.js"
+  },
+  "keywords": [
+    "SIA-101",
+    "RBAC",
+    "Express",
+    "MySQL",
+    "Redis",
+    "Socket.IO",
+    "JWT"
+  ],
+  "author": "Mariel Kimberly B. Novio",
+  "license": "ISC",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "mysql2": "^3.24.6",
+    "redis": "^6.3.1",
+    "socket.io": "^4.8.4"
+  }
+}

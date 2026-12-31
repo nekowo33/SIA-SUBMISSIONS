@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin Dashboard · AccessBridge</title><link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="side-brand"><div class="brand-mark">AB</div><div><span class="brand-word">AccessBridge</span></div></div>
+      <div class="side-label">Administration</div>
+      <nav>
+        <a class="nav-item active" href="/admin.html"><span class="nav-glyph">◈</span><span>Admin Dashboard</span></a>
+        <a class="nav-item" href="/profile.html"><span class="nav-glyph">◎</span><span>My Profile</span></a>
+      </nav>
+      <div class="side-label">User workspace</div>
+      <nav><a class="nav-item" href="/user.html"><span class="nav-glyph">◌</span><span>User Dashboard</span></a><a class="nav-item" href="/staff.html"><span class="nav-glyph">◍</span><span>Staff Dashboard</span></a></nav>
+      <div class="side-spacer"></div>
+      <div class="side-account"><div class="mini-person"><div class="avatar" data-avatar>?</div><div><b data-user-name>Admin</b><small data-user-role>Administrator</small></div></div><button class="logout-btn" data-logout type="button">Sign out</button></div>
+    </aside>
+    <main class="main">
+      <header class="topline">
+        <div><div class="eyebrow">Administrator workspace</div><h1>Welcome back, <span data-user-name>Admin</span>!</h1><p>Manage identities, monitor live sign-ins, and broadcast through Redis Pub/Sub.</p></div>
+        <div class="topline-right"><span class="role-badge live"><span class="live-dot"></span>Live broker</span><span class="role-badge admin">Administrator</span></div>
+      </header>
+
+      <div class="kpi-grid">
+        <div class="kpi" style="--accent:#0f9d8a"><div class="label">Total accounts</div><div class="value" id="statTotal">0</div><div class="hint">All registered identities</div></div>
+        <div class="kpi" style="--accent:#7254c9"><div class="label">Administrators</div><div class="value" id="statAdmins">0</div><div class="hint">Full management access</div></div>
+        <div class="kpi" style="--accent:#2476c8"><div class="label">Staff members</div><div class="value" id="statStaff">0</div><div class="hint">Can open protected staff data</div></div>
+        <div class="kpi" style="--accent:#d98216"><div class="label">Standard users</div><div class="value" id="statUsers">0</div><div class="hint">Announcements and own profile</div></div>
+      </div>
+
+      <div class="grid-main">
+        <div class="stack">
+          <section class="card card-pad">
+            <div class="card-head"><div><h2>User management</h2><p>View, edit roles, or remove accounts. Accounts are stored in MySQL.</p></div><span class="role-badge admin">ADMIN ONLY</span></div>
+            <div class="table-wrap"><table>
+              <thead><tr><th>User</th><th>Role</th><th>Joined</th><th>Actions</th></tr></thead>
+              <tbody id="usersBody"><tr><td colspan="4" class="muted">Loading accounts…</td></tr></tbody>
+            </table></div>
+          </section>
+          <section class="card card-pad">
+            <div class="card-head"><div><h2>Send an announcement</h2><p>Publishes to <span class="mono">admin_broadcast</span>; every connected dashboard updates instantly.</p></div><span class="role-badge live">PUB/SUB</span></div>
+            <form id="broadcastForm">
+              <div class="field"><label for="broadcastMessage">Message for all users</label><textarea id="broadcastMessage" maxlength="1000" placeholder="Example: The lab session starts at 2:00 PM. Please sign in." required></textarea></div>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><span class="field-hint" style="margin:0">Stored in MySQL, then delivered via Redis → Socket.IO.</span><button class="btn btn-primary" id="sendBroadcastBtn" type="submit">Send broadcast &nbsp;➤</button></div>
+            </form>
+          </section>
+        </div>
+        <div class="stack">
+          <section class="card card-pad">
+            <div class="card-head"><div><h2>Live login tracking</h2><p>Admin-only view of authentication events.</p></div><span class="role-badge live"><span class="live-dot"></span>LIVE</span></div>
+            <div class="feed" id="loginFeed"></div>
+          </section>
+          <section class="card card-pad">
+            <div class="card-head"><h2>Broadcast history</h2><span class="role-badge" style="background:#fff3dc;color:#8f5e0b">Announcements</span></div>
+            <div class="feed" id="adminFeed"></div>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="editModal">
+    <div class="modal-box wide" role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
+      <div class="modal-icon info">✎</div>
+      <h3 id="editModalTitle">Edit user</h3>
+      <p>Update the account record. Changing a role takes effect the next time that user signs in.</p>
+      <form id="editForm" class="form-panel">
+        <input type="hidden" id="editUserId">
+        <div class="field"><label for="editName">Full name</label><input id="editName" type="text" required minlength="2" maxlength="100"></div>
+        <div class="field"><label for="editEmail">Email address</label><input id="editEmail" type="email" required></div>
+        <div class="field"><label for="editRole">Role</label><select id="editRole"><option value="user">User</option><option value="staff">Staff</option><option value="admin">Administrator</option></select></div>
+        <div class="form-message" id="editMessage"></div>
+        <div class="modal-actions"><button type="button" class="btn btn-soft" id="cancelEdit">Cancel</button><button type="submit" class="btn btn-primary" id="saveEdit">Save changes</button></div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop hidden" id="alertModal">
+    <div class="modal-box" role="alertdialog" aria-modal="true" aria-labelledby="alertTitle">
+      <div class="modal-icon warn" id="alertIcon">!</div>
+      <h3 id="alertTitle">Action blocked</h3>
+      <p id="alertText"></p>
+      <div class="modal-actions"><button type="button" class="btn btn-dark" id="alertOk">Understood</button></div>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/app.js"></script>
+  <script>
+    const { requireRole, paintIdentity, bindLogout, greetingCard, escapeHtml, formatTime, initials, api, toast, saveSession, roleClass } = AccessBridge;
+    const session = requireRole(['admin']);
+    if (session) {
+      paintIdentity(session); bindLogout();
+      const adminFeed = document.getElementById('adminFeed'), loginFeed = document.getElementById('loginFeed');
+      adminFeed.innerHTML = greetingCard(session.user, 'admin');
+      let users = [];
+      const socket = io();
+
+      function roleBadge(role) { return `<span class="role-badge ${roleClass(role)}">${role === 'admin' ? 'Administrator' : role === 'staff' ? 'Staff' : 'User'}</span>`; }
+      function renderUsers() {
+        document.getElementById('statTotal').textContent = users.length;
+        document.getElementById('statAdmins').textContent = users.filter((u) => u.role === 'admin').length;
+        document.getElementById('statStaff').textContent = users.filter((u) => u.role === 'staff').length;
+        document.getElementById('statUsers').textContent = users.filter((u) => u.role === 'user').length;
+        document.getElementById('usersBody').innerHTML = users.map((u) => `<tr>
+          <td><div class="person-cell"><div class="avatar alt">${initials(u.name)}</div><div><b>${escapeHtml(u.name)}${u.id === session.user.id ? ' <span class="muted" style="font-weight:500">(you)</span>' : ''}</b><small>${escapeHtml(u.email)}</small></div></div></td>
+          <td>${roleBadge(u.role)}</td><td class="muted">${escapeHtml(String(u.created_at || '').slice(0, 10))}</td>
+          <td><div class="action-row"><button class="link-btn" data-action="edit" data-id="${u.id}" type="button">Edit</button><button class="link-btn danger" data-action="delete" data-id="${u.id}" type="button">Delete</button></div></td></tr>`).join('');
+      }
+      async function loadUsers() {
+        try { users = await api('/api/users'); renderUsers(); }
+        catch (err) { toast(err.message, 'error'); if (err.status === 401 || err.status === 403) location.replace('/login.html'); }
+      }
+      document.getElementById('usersBody').addEventListener('click', async (e) => {
+        const btn = e.target.closest('button[data-action]'); if (!btn) return;
+        const id = Number(btn.dataset.id), user = users.find((u) => u.id === id); if (!user) return;
+        if (btn.dataset.action === 'edit') openEdit(user);
+        if (btn.dataset.action === 'delete') {
+          if (!window.confirm(`Delete ${user.name} (${user.email})? This also removes their login logs.`)) return;
+          try {
+            await api(`/api/users/${id}`, { method: 'DELETE' });
+            toast(`${user.name} was deleted.`); loadUsers();
+          } catch (err) {
+            if (err.status === 403) showAlert('Action blocked', err.message);
+            else toast(err.message, 'error');
+          }
+        }
+      });
+
+      function openEdit(user) {
+        document.getElementById('editUserId').value = user.id; document.getElementById('editName').value = user.name; document.getElementById('editEmail').value = user.email; document.getElementById('editRole').value = user.role;
+        document.getElementById('editMessage').textContent = ''; document.getElementById('editMessage').className = 'form-message'; document.getElementById('editModal').classList.remove('hidden');
+      }
+      function closeEdit() { document.getElementById('editModal').classList.add('hidden'); }
+      document.getElementById('cancelEdit').addEventListener('click', closeEdit);
+      document.getElementById('editModal').addEventListener('click', (e) => { if (e.target.id === 'editModal') closeEdit(); });
+      document.getElementById('editForm').addEventListener('submit', async (e) => {
+        e.preventDefault(); const id = Number(document.getElementById('editUserId').value), msg = document.getElementById('editMessage');
+        const payload = { name: document.getElementById('editName').value, email: document.getElementById('editEmail').value, role: document.getElementById('editRole').value };
+        const save = document.getElementById('saveEdit'); save.disabled = true; save.textContent = 'Saving…'; msg.textContent = ''; msg.className = 'form-message';
+        try {
+          const result = await api(`/api/users/${id}`, { method: 'PUT', body: JSON.stringify(payload) });
+          if (id === session.user.id) { saveSession(result.token || session.token, { ...session.user, ...result.user }); session.user = { ...session.user, ...result.user }; paintIdentity(session); }
+          closeEdit(); toast(result.message); loadUsers();
+        } catch (err) { msg.className = 'form-message error'; msg.textContent = err.message; }
+        finally { save.disabled = false; save.textContent = 'Save changes'; }
+      });
+
+      function showAlert(title, text) {
+        document.getElementById('alertTitle').textContent = title; document.getElementById('alertText').textContent = text;
+        document.getElementById('alertModal').classList.remove('hidden');
+      }
+      document.getElementById('alertOk').addEventListener('click', () => document.getElementById('alertModal').classList.add('hidden'));
+      document.getElementById('alertModal').addEventListener('click', (e) => { if (e.target.id === 'alertModal') document.getElementById('alertModal').classList.add('hidden'); });
+
+      function loginNode(ev) {
+        const el = document.createElement('article'); el.className = 'feed-item login-alert';
+        el.innerHTML = `<div class="feed-icon">${initials(ev.name)}</div><div class="feed-body"><div class="feed-head"><strong>${escapeHtml(ev.name)} signed in</strong><span class="feed-time">${formatTime(ev.time)}</span></div><p>${escapeHtml(ev.email || '')} ${roleBadge(ev.role).replace('role-badge', 'role-badge')}</p><span class="feed-tag">Login event · Redis → Socket.IO</span></div>`;
+        return el;
+      }
+      api('/api/login-logs').then((logs) => {
+        if (!logs.length) { loginFeed.innerHTML = '<div class="feed-empty">No sign-ins recorded yet. Waiting for the next login event…</div>'; return; }
+        loginFeed.innerHTML = ''; logs.reverse().forEach((log) => loginFeed.prepend(loginNode(log)));
+      }).catch((err) => toast(err.message, 'error'));
+      socket.on('user_logged_in', (ev) => { if (loginFeed.querySelector('.feed-empty')) loginFeed.innerHTML = ''; loginFeed.prepend(loginNode(ev)); toast(`${ev.name} just signed in`); });
+
+      function announcementNode(item) {
+        const el = document.createElement('article'); el.className = 'feed-item announcement';
+        el.innerHTML = `<div class="feed-icon">📣</div><div class="feed-body"><div class="feed-head"><strong>Broadcast sent</strong><span class="feed-time">${formatTime(item.created_at)}</span></div><p>${escapeHtml(item.message)}</p><span class="feed-tag">Published via Redis · ${escapeHtml(item.author_name || session.user.name)}</span></div>`;
+        return el;
+      }
+      function prependAnnouncement(item) { adminFeed.insertBefore(announcementNode(item), adminFeed.children[1] || null); }
+      api('/api/announcements').then((items) => [...items].reverse().forEach((item) => adminFeed.appendChild(announcementNode(item))));
+      socket.on('new_announcement', (item) => prependAnnouncement(item));
+      document.getElementById('broadcastForm').addEventListener('submit', async (e) => {
+        e.preventDefault(); const input = document.getElementById('broadcastMessage'), button = document.getElementById('sendBroadcastBtn'); const message = input.value.trim(); if (!message) return;
+        button.disabled = true; button.textContent = 'Publishing…';
+        try { await api('/api/broadcast', { method: 'POST', body: JSON.stringify({ message }) }); input.value = ''; toast('Broadcast sent through Redis Pub/Sub.'); }
+        catch (err) { toast(err.message, 'error'); }
+        finally { button.disabled = false; button.innerHTML = 'Send broadcast &nbsp;➤'; }
+      });
+      loadUsers();
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Profile · AccessBridge</title><link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="side-brand"><div class="brand-mark">AB</div><div><span class="brand-word">AccessBridge</span></div></div>
+      <div class="side-label">Workspace</div>
+      <nav>
+        <a class="nav-item" id="homeLink" href="/user.html"><span class="nav-glyph">◈</span><span>My Dashboard</span></a>
+        <a class="nav-item active" href="/profile.html"><span class="nav-glyph">◎</span><span>My Profile</span></a>
+      </nav>
+      <div class="side-spacer"></div>
+      <div class="side-account"><div class="mini-person"><div class="avatar" data-avatar>?</div><div><b data-user-name>User</b><small data-user-role>User</small></div></div><button class="logout-btn" data-logout type="button">Sign out</button></div>
+    </aside>
+    <main class="main">
+      <header class="topline">
+        <div><div class="eyebrow">Account settings</div><h1>My Profile</h1><p>Keep your identity current. Changing your password requires your existing password.</p></div>
+        <div class="topline-right"><span class="role-badge user" data-user-role>User</span></div>
+      </header>
+      <div class="grid-even">
+        <section class="card card-pad">
+          <div class="profile-hero">
+            <div class="avatar" data-avatar>?</div>
+            <div><h2 id="profileHeroName" data-user-name>User</h2><p data-user-email>user@example.com</p><span class="role-badge user" id="profileHeroRole">User account</span></div>
+          </div>
+          <div class="card-head"><div><h2>Personal information</h2><p>Update your display name, email address, or choose a new password.</p></div></div>
+          <div class="status-banner" id="profileStatus" role="status"></div>
+          <form id="profileForm">
+            <div class="field-row">
+              <div class="field"><label for="pfName">Full name</label><input id="pfName" type="text" required minlength="2" maxlength="100"></div>
+              <div class="field"><label for="pfEmail">Email address</label><input id="pfEmail" type="email" required></div>
+            </div>
+            <div class="inline-note" style="margin-bottom:17px">Leave both password boxes blank to change only your name and email.</div>
+            <div class="field-row">
+              <div class="field"><label for="pfCurrent">Current password</label><input id="pfCurrent" type="password" autocomplete="current-password" placeholder="Required for a password change"></div>
+              <div class="field"><label for="pfNew">New password</label><input id="pfNew" type="password" autocomplete="new-password" minlength="6" placeholder="At least 6 characters"></div>
+            </div>
+            <button class="btn btn-primary" id="saveProfileBtn" type="submit">Save profile changes</button>
+          </form>
+        </section>
+        <div class="stack">
+          <section class="card card-pad">
+            <div class="card-head"><h2>Security of self-service updates</h2><span class="role-badge staff">JWT protected</span></div>
+            <div class="feature-list">
+              <div class="feature-row"><span class="feature-check">1</span><span>The server identifies you from the Bearer token, not from an editable user ID in the form.</span></div>
+              <div class="feature-row"><span class="feature-check">2</span><span>If a new password is supplied, the server compares <span class="mono">currentPassword</span> with your stored bcrypt hash first.</span></div>
+              <div class="feature-row"><span class="feature-check">3</span><span>A wrong current password returns <strong>401</strong> and nothing is changed. A valid update is saved in MySQL and a fresh token is returned.</span></div>
+            </div>
+          </section>
+          <section class="card card-pad">
+            <div class="card-head"><h2>Your permissions</h2></div>
+            <p class="muted" style="font-size:12.5px">Your current role is <strong id="permissionRole">User</strong>. Role changes are controlled by an administrator and are not editable on this page.</p>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="/app.js"></script>
+  <script>
+    const { requireRole, session: getSession, saveSession, paintIdentity, bindLogout, api, toast, ROLE_LABEL, ROLE_HOME, roleClass } = AccessBridge;
+    const session = requireRole(['admin', 'staff', 'user']);
+    if (session) {
+      paintIdentity(session); bindLogout();
+      const homeLink = document.getElementById('homeLink'); homeLink.href = ROLE_HOME[session.user.role];
+      document.querySelector('#homeLink span:last-child').textContent = session.user.role === 'admin' ? 'Admin Dashboard' : session.user.role === 'staff' ? 'Staff Dashboard' : 'My Dashboard';
+      async function loadProfile() {
+        try {
+          const me = await api('/api/profile');
+          session.user = { ...session.user, ...me }; saveSession(session.token, session.user); paintIdentity(session);
+          document.getElementById('pfName').value = me.name; document.getElementById('pfEmail').value = me.email;
+          document.getElementById('profileHeroRole').textContent = `${ROLE_LABEL[me.role]} account`; document.getElementById('profileHeroRole').className = `role-badge ${roleClass(me.role)}`;
+          document.getElementById('permissionRole').textContent = ROLE_LABEL[me.role];
+        } catch (err) { if (err.status === 401 || err.status === 403) location.replace('/login.html'); else toast(err.message, 'error'); }
+      }
+      document.getElementById('profileForm').addEventListener('submit', async (e) => {
+        e.preventDefault(); const status = document.getElementById('profileStatus'); status.className = 'status-banner'; status.textContent = '';
+        const payload = { name: document.getElementById('pfName').value, email: document.getElementById('pfEmail').value };
+        const newPassword = document.getElementById('pfNew').value; if (newPassword) { payload.currentPassword = document.getElementById('pfCurrent').value; payload.newPassword = newPassword; }
+        const button = document.getElementById('saveProfileBtn'); button.disabled = true; button.textContent = 'Saving…';
+        try {
+          const result = await api('/api/profile', { method: 'PUT', body: JSON.stringify(payload) });
+          session.user = { ...session.user, ...result.user }; saveSession(result.token || session.token, session.user); paintIdentity(session);
+          status.className = 'status-banner show success'; status.textContent = `✓ ${result.message} Your profile now shows ${result.user.name}.`;
+          document.getElementById('profileHeroRole').textContent = `${ROLE_LABEL[result.user.role]} account`; document.getElementById('profileHeroRole').className = `role-badge ${roleClass(result.user.role)}`;
+          document.getElementById('pfCurrent').value = ''; document.getElementById('pfNew').value = '';
+          toast('Profile saved to MySQL.');
+        } catch (err) { status.className = 'status-banner show error'; status.textContent = `! ${err.message}`; toast(err.message, 'error'); }
+        finally { button.disabled = false; button.textContent = 'Save profile changes'; }
+      });
+      loadProfile();
+    }
+  </script>
+</body>
+</html>

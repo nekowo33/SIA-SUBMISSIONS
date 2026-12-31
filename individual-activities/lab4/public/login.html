@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in · AccessBridge RBAC</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="auth-page">
+  <div class="auth-wrap">
+    <section class="auth-hero">
+      <div class="auth-brand">
+        <div class="brand-mark">AB</div>
+        <div><span class="brand-word">AccessBridge</span><span class="brand-sub">SIA 101 · Laboratory Activity 4</span></div>
+      </div>
+      <h1>One secure identity.<br><span>Every role in sync.</span></h1>
+      <p>An integrated access-control workspace where MySQL remembers, JWT verifies, and Redis Pub/Sub delivers live activity to the right dashboards.</p>
+      <div class="stack-row">
+        <span class="stack-chip">Node.js + Express</span><span class="stack-chip">MySQL</span><span class="stack-chip">bcrypt + JWT</span><span class="stack-chip">Redis Pub/Sub</span><span class="stack-chip">Socket.IO</span>
+      </div>
+      <div class="auth-proof">
+        <div class="proof-box"><b>Request → Response</b><small>Registration, profiles and CRUD</small></div>
+        <div class="proof-box"><b>Publish → Subscribe</b><small>Live sign-ins and broadcasts</small></div>
+        <div class="proof-box"><b>Role → Workspace</b><small>Admin, staff and user views</small></div>
+      </div>
+    </section>
+
+    <section class="auth-card">
+      <h2>Welcome to AccessBridge</h2>
+      <p class="auth-intro">Sign in to your workspace or create a new user account.</p>
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" id="tabLogin" data-tab="login" type="button">Sign in</button>
+        <button class="tab-btn" id="tabRegister" data-tab="register" type="button">Create account</button>
+      </div>
+
+      <form id="loginForm" class="form-pane active" autocomplete="on">
+        <div class="field"><label for="loginEmail">Email address</label><input id="loginEmail" name="email" type="email" placeholder="you@example.com" required autocomplete="username"></div>
+        <div class="field"><label for="loginPassword">Password</label><input id="loginPassword" name="password" type="password" placeholder="Enter your password" required autocomplete="current-password"></div>
+        <button class="btn btn-primary btn-block" id="loginBtn" type="submit">Sign in securely &nbsp;→</button>
+        <div class="form-message" id="loginMessage" role="status"></div>
+      </form>
+
+      <form id="registerForm" class="form-pane" autocomplete="off">
+        <div class="field"><label for="regName">Full name</label><input id="regName" name="name" type="text" placeholder="e.g. Maria Santos" required minlength="2" maxlength="100"></div>
+        <div class="field"><label for="regEmail">Email address</label><input id="regEmail" name="email" type="email" placeholder="maria@lab.com" required></div>
+        <div class="field"><label for="regPassword">Password</label><input id="regPassword" name="password" type="password" placeholder="At least 6 characters" required minlength="6"><div class="field-hint">Passwords are stored as salted bcrypt hashes, never as plain text.</div></div>
+        <button class="btn btn-dark btn-block" id="registerBtn" type="submit">Create my account &nbsp;→</button>
+        <div class="form-message" id="registerMessage" role="status"></div>
+      </form>
+      <div class="demo-note">Public registration always creates the <code>user</code> role. Lab setup accounts: <code>admin@lab.com</code> and <code>maria@lab.com</code>; passwords are in the project README.</div>
+    </section>
+  </div>
+  <script src="/app.js"></script>
+  <script>
+    const { api, saveSession, toast } = AccessBridge;
+    const tabs = { login: ['tabLogin', 'loginForm'], register: ['tabRegister', 'registerForm'] };
+    function switchTab(name) {
+      Object.entries(tabs).forEach(([key, ids]) => {
+        document.getElementById(ids[0]).classList.toggle('active', key === name);
+        document.getElementById(ids[1]).classList.toggle('active', key === name);
+      });
+      document.getElementById(name === 'login' ? 'loginEmail' : 'regName').focus();
+    }
+    document.querySelectorAll('.tab-btn').forEach((btn) => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
+    if (location.hash === '#register') switchTab('register');
+
+    document.getElementById('registerForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const message = document.getElementById('registerMessage');
+      message.textContent = ''; message.className = 'form-message';
+      const button = document.getElementById('registerBtn'); button.disabled = true; button.textContent = 'Creating account…';
+      try {
+        const result = await api('/api/register', { method: 'POST', body: JSON.stringify({
+          name: document.getElementById('regName').value, email: document.getElementById('regEmail').value, password: document.getElementById('regPassword').value
+        }) });
+        message.className = 'form-message success';
+        message.textContent = `${result.message} You can sign in now as ${result.user.email}.`;
+        toast('Account created. Your role is User.');
+        document.getElementById('loginEmail').value = result.user.email;
+        document.getElementById('registerForm').reset();
+        setTimeout(() => { switchTab('login'); document.getElementById('loginPassword').focus(); }, 450);
+      } catch (err) {
+        message.className = 'form-message error'; message.textContent = err.message;
+      } finally { button.disabled = false; button.innerHTML = 'Create my account &nbsp;→'; }
+    });
+
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const message = document.getElementById('loginMessage');
+      message.textContent = ''; message.className = 'form-message';
+      const button = document.getElementById('loginBtn'); button.disabled = true; button.textContent = 'Verifying identity…';
+      try {
+        const result = await api('/api/login', { method: 'POST', body: JSON.stringify({
+          email: document.getElementById('loginEmail').value, password: document.getElementById('loginPassword').value
+        }) });
+        saveSession(result.token, result.user);
+        message.className = 'form-message success'; message.textContent = `Welcome, ${result.user.name}! Redirecting to your ${result.user.role} workspace…`;
+        window.location.href = result.redirectTo;
+      } catch (err) {
+        message.className = 'form-message error'; message.textContent = err.message;
+        button.disabled = false; button.innerHTML = 'Sign in securely &nbsp;→';
+      }
+    });
+  </script>
+</body>
+</html>

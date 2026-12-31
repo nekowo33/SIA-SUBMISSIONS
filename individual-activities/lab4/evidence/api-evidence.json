@@ -1,0 +1,361 @@
+{
+  "base": "http://localhost:3000",
+  "started_at": "2026-12-31T09:44:22.426Z",
+  "steps": {
+    "health": {
+      "method": "GET",
+      "path": "/api/health",
+      "http_status": 200,
+      "response": {
+        "status": "ok",
+        "mysql": "connected",
+        "redis": "connected",
+        "time": "2026-12-31T09:44:22.641Z"
+      }
+    },
+    "registerAdmin": {
+      "method": "POST",
+      "path": "/api/register",
+      "request_body": {
+        "name": "Admin User",
+        "email": "admin@lab.com",
+        "password": "admin123"
+      },
+      "http_status": 201,
+      "response": {
+        "message": "Registration successful.",
+        "user": {
+          "id": 1,
+          "name": "Admin User",
+          "email": "admin@lab.com",
+          "role": "user"
+        }
+      }
+    },
+    "promoteAdminSQL": "UPDATE users SET role = 'admin' WHERE email = 'admin@lab.com';",
+    "registerMaria": {
+      "method": "POST",
+      "path": "/api/register",
+      "request_body": {
+        "name": "Maria",
+        "email": "maria@lab.com",
+        "password": "user123"
+      },
+      "http_status": 201,
+      "response": {
+        "message": "Registration successful.",
+        "user": {
+          "id": 2,
+          "name": "Maria",
+          "email": "maria@lab.com",
+          "role": "user"
+        }
+      }
+    },
+    "registerNoel": {
+      "method": "POST",
+      "path": "/api/register",
+      "request_body": {
+        "name": "Noel Reyes",
+        "email": "noel@lab.com",
+        "password": "noel123"
+      },
+      "http_status": 201,
+      "response": {
+        "message": "Registration successful.",
+        "user": {
+          "id": 3,
+          "name": "Noel Reyes",
+          "email": "noel@lab.com",
+          "role": "user"
+        }
+      }
+    },
+    "loginAdmin": {
+      "method": "POST",
+      "path": "/api/login",
+      "request_body": {
+        "email": "admin@lab.com",
+        "password": "admin123"
+      },
+      "http_status": 200,
+      "response": {
+        "message": "Login successful.",
+        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ…hXEVXierITqVBIZ9lA",
+        "user": {
+          "id": 1,
+          "name": "Admin User",
+          "email": "admin@lab.com",
+          "role": "admin",
+          "created_at": "2026-12-31 17:44:22",
+          "updated_at": "2026-12-31 17:44:22"
+        },
+        "redirectTo": "/admin.html"
+      }
+    },
+    "loginMaria": {
+      "method": "POST",
+      "path": "/api/login",
+      "request_body": {
+        "email": "maria@lab.com",
+        "password": "user123"
+      },
+      "http_status": 200,
+      "response": {
+        "message": "Login successful.",
+        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ…mkcuDHmxaAfn8Xs1sA",
+        "user": {
+          "id": 2,
+          "name": "Maria",
+          "email": "maria@lab.com",
+          "role": "user",
+          "created_at": "2026-12-31 17:44:22",
+          "updated_at": "2026-12-31 17:44:22"
+        },
+        "redirectTo": "/user.html"
+      }
+    },
+    "usersNoToken": {
+      "method": "GET",
+      "path": "/api/users",
+      "http_status": 401,
+      "response": {
+        "error": "Access denied: no token provided."
+      }
+    },
+    "usersWithAdmin": {
+      "method": "GET",
+      "path": "/api/users",
+      "http_status": 200,
+      "response": [
+        {
+          "id": 1,
+          "name": "Admin User",
+          "email": "admin@lab.com",
+          "role": "admin",
+          "created_at": "2026-12-31 17:44:22",
+          "updated_at": "2026-12-31 17:44:22"
+        },
+        {
+          "id": 2,
+          "name": "Maria",
+          "email": "maria@lab.com",
+          "role": "user",
+          "created_at": "2026-12-31 17:44:22",
+          "updated_at": "2026-12-31 17:44:22"
+        },
+        {
+          "id": 3,
+          "name": "Noel Reyes",
+          "email": "noel@lab.com",
+          "role": "user",
+          "created_at": "2026-12-31 17:44:23",
+          "updated_at": "2026-12-31 17:44:23"
+        }
+      ]
+    },
+    "usersWithUser": {
+      "method": "GET",
+      "path": "/api/users",
+      "http_status": 403,
+      "response": {
+        "error": "Admin privileges required."
+      }
+    },
+    "staffDataWithAdmin": {
+      "method": "GET",
+      "path": "/api/staff/data",
+      "http_status": 403,
+      "response": {
+        "error": "Staff privileges required."
+      }
+    },
+    "deleteNoel": {
+      "method": "DELETE",
+      "path": "/api/users/3",
+      "http_status": 204,
+      "response": null
+    },
+    "loginAdminCheck": {
+      "method": "POST",
+      "path": "/api/login",
+      "request_body": {
+        "email": "admin@lab.com",
+        "password": "admin123"
+      },
+      "http_status": 200,
+      "response": {
+        "message": "Login successful.",
+        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ…hXEVXierITqVBIZ9lA",
+        "user": {
+          "id": 1,
+          "name": "Admin User",
+          "email": "admin@lab.com",
+          "role": "admin",
+          "created_at": "2026-12-31 17:44:22",
+          "updated_at": "2026-12-31 17:44:22"
+        },
+        "redirectTo": "/admin.html"
+      }
+    },
+    "loginMariaCheck": {
+      "method": "POST",
+      "path": "/api/login",
+      "request_body": {
+        "email": "maria@lab.com",
+        "password": "user123"
+      },
+      "http_status": 200,
+      "response": {
+        "message": "Login successful.",
+        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ…mkcuDHmxaAfn8Xs1sA",
+        "user": {
+          "id": 2,
+          "name": "Maria",
+          "email": "maria@lab.com",
+          "role": "user",
+          "created_at": "2026-12-31 17:44:22",
+          "updated_at": "2026-12-31 17:44:22"
+        },
+        "redirectTo": "/user.html"
+      }
+    },
+    "invalidBroadcastEmpty": {
+      "method": "POST",
+      "path": "/api/broadcast",
+      "request_body": {
+        "message": "   "
+      },
+      "http_status": 400,
+      "response": {
+        "error": "Broadcast message cannot be empty."
+      }
+    }
+  },
+  "db": {
+    "after_register_admin_before_promotion": {
+      "users": [
+        {
+          "id": 1,
+          "name": "Admin User",
+          "email": "admin@lab.com",
+          "password": "$2b$10$MVKW972AcrMPZs5RG524c.... [truncated in shared report]",
+          "role": "user",
+          "created_at": "2026-12-31 17:44:22"
+        }
+      ],
+      "login_logs": []
+    },
+    "after_register_all_and_promote": {
+      "users": [
+        {
+          "id": 1,
+          "name": "Admin User",
+          "email": "admin@lab.com",
+          "password": "$2b$10$MVKW972AcrMPZs5RG524c.... [truncated in shared report]",
+          "role": "admin",
+          "created_at": "2026-12-31 17:44:22"
+        },
+        {
+          "id": 2,
+          "name": "Maria",
+          "email": "maria@lab.com",
+          "password": "$2b$10$yyK5IZrx1hYcaOvSxD5wBO... [truncated in shared report]",
+          "role": "user",
+          "created_at": "2026-12-31 17:44:22"
+        },
+        {
+          "id": 3,
+          "name": "Noel Reyes",
+          "email": "noel@lab.com",
+          "password": "$2b$10$RRO92AYSrmWMbd27wreAuO... [truncated in shared report]",
+          "role": "user",
+          "created_at": "2026-12-31 17:44:23"
+        }
+      ],
+      "login_logs": []
+    },
+    "after_delete_noel": {
+      "users": [
+        {
+          "id": 1,
+          "name": "Admin User",
+          "email": "admin@lab.com",
+          "password": "$2b$10$MVKW972AcrMPZs5RG524c.... [truncated in shared report]",
+          "role": "admin",
+          "created_at": "2026-12-31 17:44:22"
+        },
+        {
+          "id": 2,
+          "name": "Maria",
+          "email": "maria@lab.com",
+          "password": "$2b$10$yyK5IZrx1hYcaOvSxD5wBO... [truncated in shared report]",
+          "role": "user",
+          "created_at": "2026-12-31 17:44:22"
+        }
+      ],
+      "login_logs": [
+        {
+          "id": 1,
+          "user_id": 1,
+          "name": "Admin User",
+          "login_time": "2026-12-31 17:44:23"
+        },
+        {
+          "id": 2,
+          "user_id": 2,
+          "name": "Maria",
+          "login_time": "2026-12-31 17:44:23"
+        }
+      ]
+    },
+    "final_after_logins": {
+      "users": [
+        {
+          "id": 1,
+          "name": "Admin User",
+          "email": "admin@lab.com",
+          "password": "$2b$10$MVKW972AcrMPZs5RG524c.... [truncated in shared report]",
+          "role": "admin",
+          "created_at": "2026-12-31 17:44:22"
+        },
+        {
+          "id": 2,
+          "name": "Maria",
+          "email": "maria@lab.com",
+          "password": "$2b$10$yyK5IZrx1hYcaOvSxD5wBO... [truncated in shared report]",
+          "role": "user",
+          "created_at": "2026-12-31 17:44:22"
+        }
+      ],
+      "login_logs": [
+        {
+          "id": 1,
+          "user_id": 1,
+          "name": "Admin User",
+          "login_time": "2026-12-31 17:44:23"
+        },
+        {
+          "id": 2,
+          "user_id": 2,
+          "name": "Maria",
+          "login_time": "2026-12-31 17:44:23"
+        },
+        {
+          "id": 3,
+          "user_id": 1,
+          "name": "Admin User",
+          "login_time": "2026-12-31 17:44:23"
+        },
+        {
+          "id": 4,
+          "user_id": 2,
+          "name": "Maria",
+          "login_time": "2026-12-31 17:44:23"
+        }
+      ]
+    }
+  },
+  "finished_at": "2026-12-31T09:44:23.479Z",
+  "note": "Actual observed API + MySQL data from AccessBridge Lab 4. Tokens are expired local demo tokens and are masked; hashes are truncated in this JSON. Screenshots 01-07 and 16 were rendered from the unsanitized live run."
+}

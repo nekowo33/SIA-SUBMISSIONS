@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>User Dashboard · AccessBridge</title><link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="side-brand"><div class="brand-mark">AB</div><div><span class="brand-word">AccessBridge</span></div></div>
+      <div class="side-label">Workspace</div>
+      <nav>
+        <a class="nav-item active" href="/user.html"><span class="nav-glyph">◈</span><span>My Dashboard</span></a>
+        <a class="nav-item" href="/profile.html"><span class="nav-glyph">◎</span><span>My Profile</span></a>
+      </nav>
+      <div class="side-spacer"></div>
+      <div class="side-account">
+        <div class="mini-person"><div class="avatar" data-avatar>?</div><div><b data-user-name>User</b><small data-user-role>User</small></div></div>
+        <button class="logout-btn" data-logout type="button">Sign out</button>
+      </div>
+    </aside>
+    <main class="main">
+      <header class="topline">
+        <div><div class="eyebrow">User workspace</div><h1 id="welcomeTitle">Welcome!</h1><p>Your personal dashboard, connected to the hotel-style integration demo.</p></div>
+        <div class="topline-right"><span class="role-badge live"><span class="live-dot"></span>Live connection</span><span class="role-badge user" data-user-role>User</span></div>
+      </header>
+      <div class="grid-main">
+        <div class="stack">
+          <section class="card card-pad">
+            <div class="card-head"><div><h2>Announcements feed</h2><p>Messages arrive through Redis Pub/Sub → Socket.IO without refreshing.</p></div><span class="role-badge live">REAL-TIME</span></div>
+            <div class="feed" id="userFeed"></div>
+          </section>
+          <section class="card card-pad">
+            <div class="card-head"><h2>What your user role can do</h2><span class="role-badge user">Least privilege</span></div>
+            <div class="feature-list">
+              <div class="feature-row"><span class="feature-check">✓</span><span>Read announcements sent by an administrator and receive new ones instantly.</span></div>
+              <div class="feature-row"><span class="feature-check">✓</span><span>Update your own name, email and password from the self-service profile page.</span></div>
+              <div class="feature-row"><span class="feature-check">✓</span><span>Cannot list users, change roles, delete accounts, send broadcasts or open staff data.</span></div>
+            </div>
+          </section>
+        </div>
+        <div class="stack">
+          <section class="card card-pad">
+            <div class="card-head"><h2>My account</h2></div>
+            <div class="profile-hero" style="margin-bottom:0;padding:16px">
+              <div class="avatar" data-avatar>?</div>
+              <div><h2 data-user-name>User</h2><p data-user-email>user@example.com</p><span class="role-badge user">User account</span></div>
+            </div>
+            <div class="inline-note">This card is rendered from the signed-in session stored in the browser. Your role on the server is still checked for every protected API request.</div>
+          </section>
+          <section class="card card-pad">
+            <div class="card-head"><h2>How this page stays current</h2><span class="role-badge live">Socket.IO</span></div>
+            <div class="feature-list">
+              <div class="feature-row"><span class="feature-check">1</span><span>The admin publishes an announcement to the <span class="mono">admin_broadcast</span> Redis channel.</span></div>
+              <div class="feature-row"><span class="feature-check">2</span><span>The server's Redis subscriber receives it and pushes <span class="mono">new_announcement</span> over Socket.IO.</span></div>
+              <div class="feature-row"><span class="feature-check">3</span><span>This dashboard inserts the message at the top of its feed immediately.</span></div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/app.js"></script>
+  <script>
+    const { requireRole, paintIdentity, bindLogout, greetingCard, escapeHtml, formatTime, api, toast } = AccessBridge;
+    const session = requireRole(['user']);
+    if (session) {
+      paintIdentity(session); bindLogout();
+      document.getElementById('welcomeTitle').textContent = `Welcome, ${session.user.name}!`;
+      const feed = document.getElementById('userFeed');
+      feed.innerHTML = greetingCard(session.user, 'user');
+      const socket = io();
+      socket.on('connect', () => {});
+      function announcementNode(item) {
+        const el = document.createElement('article'); el.className = 'feed-item announcement';
+        el.innerHTML = `<div class="feed-icon">📣</div><div class="feed-body"><div class="feed-head"><strong>Admin announcement</strong><span class="feed-time">${formatTime(item.created_at)}</span></div><p>${escapeHtml(item.message)}</p><span class="feed-tag">Delivered live · ${escapeHtml(item.author_name || 'Administrator')}</span></div>`;
+        return el;
+      }
+      api('/api/announcements').then((items) => {
+        [...items].reverse().forEach((item) => feed.appendChild(announcementNode(item)));
+      }).catch((err) => toast(err.message, 'error'));
+      socket.on('new_announcement', (item) => { feed.insertBefore(announcementNode(item), feed.children[1] || null); toast('New announcement received'); });
+    }
+  </script>
+</body>
+</html>
